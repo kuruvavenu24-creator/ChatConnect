@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatConnect - Chat Application</title>
+</head>
+<body>
+  <!-- Application Header -->
+  <header>
+    <h1>ChatConnect</h1>
+    <p>Simple &amp; Reliable Team Messaging</p>
+  </header>
+
+  <hr>
+
+  <!-- User Profile Section -->
+  <section aria-labelledby="user-profile-heading">
+    <h2 id="user-profile-heading">User Profile</h2>
+    <dl>
+      <dt>Name</dt>
+      <dd>Alex Morgan</dd>
+      <dt>Username</dt>
+      <dd>@alexmorgan</dd>
+      <dt>Role</dt>
+      <dd>Full Stack Intern</dd>
+      <dt>Status</dt>
+      <dd>
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </dd>
+    </dl>
+  </section>
+
+  <hr>
+
+  <!-- Sidebar: List of Users -->
+  <aside aria-labelledby="users-heading">
+    <h2 id="users-heading">Users</h2>
+    <ul>
+      <li>
+        <strong>Sarah Chen</strong> &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+        <em>(Active chat)</em>
+      </li>
+      <li>
+        <strong>Marcus Johnson</strong> &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </li>
+      <li>
+        <strong>Priya Patel</strong> &mdash;
+        <data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data>
+      </li>
+      <li>
+        <strong>David Kim</strong> &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </li>
+      <li>
+        <strong>Elena Rostova</strong> &mdash;
+        <data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data>
+      </li>
+    </ul>
+  </aside>
+
+  <hr>
+
+  <!-- Main Chat Area -->
+  <main aria-labelledby="chat-heading">
+    <header>
+      <h2 id="chat-heading">Chat with Sarah Chen</h2>
+      <p>
+        Status:
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+    </header>
+
+    <!-- Chat Message History -->
+    <section aria-labelledby="messages-heading">
+      <h3 id="messages-heading">Messages</h3>
+      <ol>
+        <li>
+          <article>
+            <h4>Sarah Chen <small>(Received)</small></h4>
+            <p>Hi Alex! Have you had a chance to set up the ChatConnect frontend structure yet?</p>
+            <p>
+              <small>
+                Timestamp: <time datetime="2026-12-01T10:15">Dec 1, 2026, 10:15 AM</time>
+              </small>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h4>You &mdash; Alex Morgan <small>(Sent)</small></h4>
+            <p>Hey Sarah! Yes, I am building the page layout using pure semantic HTML5 right now.</p>
+            <p>
+              <small>
+                Timestamp: <time datetime="2026-12-01T10:17">Dec 1, 2026, 10:17 AM</time>
+              </small>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h4>Sarah Chen <small>(Received)</small></h4>
+            <p>Awesome! Make sure it includes the user profile section, contacts sidebar, timestamps, and online/offline indicators.</p>
+            <p>
+              <small>
+                Timestamp: <time datetime="2026-12-01T10:20">Dec 1, 2026, 10:20 AM</time>
+              </small>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h4>You &mdash; Alex Morgan <small>(Sent)</small></h4>
+            <p>All covered! I also added the message input field and Send button in a clean form at the bottom.</p>
+            <p>
+              <small>
+                Timestamp: <time datetime="2026-12-01T10:22">Dec 1, 2026, 10:22 AM</time>
+              </small>
+            </p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <h4>Sarah Chen <small>(Received)</small></h4>
+            <p>Sounds great. Let me know once it is ready for review!</p>
+            <p>
+              <small>
+                Timestamp: <time datetime="2026-12-01T10:25">Dec 1, 2026, 10:25 AM</time>
+              </small>
+            </p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Message Input Form -->
+    <section aria-labelledby="compose-heading">
+      <h3 id="compose-heading">Send a Message</h3>
+      <form action="#compose-heading" method="get">
+        <label for="message-input">Message:</label>
+        <input
+          type="text"
+          id="message-input"
+          name="message"
+          placeholder="Type your message here..."
+          maxlength="1000"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Page Footer -->
+  <footer>
+    <p><small>ChatConnect &mdash; Basic HTML5 Chat Application Frontend</small></p>
+  </footer>
+</body>
+</html>
