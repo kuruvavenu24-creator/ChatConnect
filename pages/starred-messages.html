@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review your bookmarked and starred messages across ChatConnect direct and group conversations.">
+  <title>Starred Messages &mdash; ChatConnect</title>
+</head>
+<body id="starred-messages-page" class="page-app page-starred-messages">
+  <!-- Application Header -->
+  <header id="app-header" class="app-header" data-current-user-id="user-101">
+    <p class="brand-identity">
+      <a href="dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+
+    <form id="global-search-form" class="global-search-form" role="search" action="search.html" method="get">
+      <label for="global-search-input">Global Search</label>
+      <input
+        type="search"
+        id="global-search-input"
+        name="q"
+        placeholder="Search messages, contacts, or groups..."
+        maxlength="100"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+      <ul>
+        <li><a href="notifications.html">Notifications (<data value="3">3 unread</data>)</a></li>
+      </ul>
+    </nav>
+
+    <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile avatar"
+          class="user-avatar"
+        >
+        <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+      <nav aria-label="Account menu">
+        <ul>
+          <li><a href="profile.html">View Profile</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="login.html">Logout</a></li>
+        </ul>
+      </nav>
+    </section>
+  </header>
+
+  <hr>
+
+  <!-- Navigation Sidebar -->
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+    <nav aria-label="Main workspace navigation">
+      <ul class="sidebar-nav-list">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">All Chats</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="groups.html">Groups</a></li>
+        <li><a href="archived-chats.html">Archived Chats</a></li>
+        <li><a href="starred-messages.html" aria-current="page">Starred Messages</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="help.html">Help and Support</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Main Starred Messages Content -->
+  <main id="starred-messages-main" class="starred-messages-main">
+    <h1>Starred Messages</h1>
+    <p>Important messages you have bookmarked from direct chats and group channels for quick reference.</p>
+
+    <section id="starred-messages-section" aria-labelledby="starred-list-heading">
+      <h2 id="starred-list-heading">Saved Starred Messages (3)</h2>
+      <ol class="starred-messages-list">
+        <li>
+          <article class="starred-message-item" data-message-id="msg-002" data-conversation-id="conv-101" data-sender-id="user-202">
+            <h3>Sarah Chen (@sarahchen)</h3>
+            <p>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                alt="Sarah Chen avatar"
+                class="sender-avatar"
+              >
+              Original conversation: <strong>Direct Chat with Sarah Chen</strong>
+            </p>
+            <blockquote>
+              <p>Hi Alex! Have you completed the semantic HTML5 structure for all ChatConnect pages?</p>
+            </blockquote>
+            <p>
+              <small>
+                Message timestamp: <time datetime="2026-12-02T16:10">December 2, 2026, 4:10 PM</time>
+              </small>
+            </p>
+            <p>
+              <a href="chat.html#msg-002">Open Original Conversation</a> |
+              <button type="button" data-action="unstar-message" data-message-id="msg-002">Remove Star</button>
+            </p>
+          </article>
+        </li>
+
+        <li>
+          <article class="starred-message-item" data-message-id="grp-msg-002" data-group-id="grp-301" data-sender-id="user-202">
+            <h3>Sarah Chen (@sarahchen)</h3>
+            <p>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                alt="Sarah Chen avatar"
+                class="sender-avatar"
+              >
+              Original conversation: <strong>Group &mdash; Frontend Engineering Team</strong>
+            </p>
+            <blockquote>
+              <p>Good morning team! Let us make sure every page uses semantic landmarks and valid relative links.</p>
+            </blockquote>
+            <p>
+              <small>
+                Message timestamp: <time datetime="2026-12-03T09:05">December 3, 2026, 9:05 AM</time>
+              </small>
+            </p>
+            <p>
+              <a href="group-chat.html#grp-msg-002">Open Original Conversation</a> |
+              <button type="button" data-action="unstar-message" data-message-id="grp-msg-002">Remove Star</button>
+            </p>
+          </article>
+        </li>
+
+        <li>
+          <article class="starred-message-item" data-message-id="msg-509" data-conversation-id="conv-104" data-sender-id="user-205">
+            <h3>David Kim (@davidkim)</h3>
+            <p>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                alt="David Kim avatar"
+                class="sender-avatar"
+              >
+              Original conversation: <strong>Direct Chat with David Kim</strong>
+            </p>
+            <blockquote>
+              <p>JWT middleware draft is ready for testing once Express.js routes are connected in Phase 2.</p>
+            </blockquote>
+            <p>
+              <small>
+                Message timestamp: <time datetime="2026-12-02T17:10">December 2, 2026, 5:10 PM</time>
+              </small>
+            </p>
+            <p>
+              <a href="chat.html">Open Original Conversation</a> |
+              <button type="button" data-action="unstar-message" data-message-id="msg-509">Remove Star</button>
+            </p>
+          </article>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. <a href="chat.html">Back to All Chats</a> | <a href="dashboard.html">Dashboard</a></p>
+  </footer>
+</body>
+</html>

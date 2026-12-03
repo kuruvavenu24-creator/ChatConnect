@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View and update your ChatConnect profile information, avatar, bio, and online status.">
+  <title>User Profile &mdash; ChatConnect</title>
+</head>
+<body id="profile-page" class="page-app page-profile">
+  <!-- Application Header -->
+  <header id="app-header" class="app-header" data-current-user-id="user-101">
+    <p class="brand-identity">
+      <a href="dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+
+    <form id="global-search-form" class="global-search-form" role="search" action="search.html" method="get">
+      <label for="global-search-input">Global Search</label>
+      <input
+        type="search"
+        id="global-search-input"
+        name="q"
+        placeholder="Search messages, contacts, or groups..."
+        maxlength="100"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+      <ul>
+        <li><a href="notifications.html">Notifications (<data value="3">3 unread</data>)</a></li>
+      </ul>
+    </nav>
+
+    <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile avatar"
+          class="user-avatar"
+        >
+        <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+      <nav aria-label="Account menu">
+        <ul>
+          <li><a href="profile.html" aria-current="page">View Profile</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="login.html">Logout</a></li>
+        </ul>
+      </nav>
+    </section>
+  </header>
+
+  <hr>
+
+  <!-- Navigation Sidebar -->
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+    <nav aria-label="Main workspace navigation">
+      <ul class="sidebar-nav-list">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">All Chats</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="groups.html">Groups</a></li>
+        <li><a href="archived-chats.html">Archived Chats</a></li>
+        <li><a href="starred-messages.html">Starred Messages</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="help.html">Help and Support</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Main Profile Content -->
+  <main id="profile-main" class="profile-main" data-user-id="user-101">
+    <h1>User Profile</h1>
+
+    <!-- Profile Summary Overview -->
+    <section id="profile-overview-section" class="profile-overview" aria-labelledby="profile-overview-heading">
+      <h2 id="profile-overview-heading">Profile Details</h2>
+      <figure>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile picture"
+          class="profile-picture"
+        >
+        <figcaption>Current profile picture for Alex Morgan</figcaption>
+      </figure>
+
+      <dl>
+        <dt>Full Name</dt>
+        <dd>Alex Morgan</dd>
+
+        <dt>Username</dt>
+        <dd>@alexmorgan</dd>
+
+        <dt>Email Address</dt>
+        <dd>alex.morgan@example.com</dd>
+
+        <dt>About / Bio</dt>
+        <dd>Full Stack Engineering Intern building accessible and real-time web communication tools.</dd>
+
+        <dt>Account Created</dt>
+        <dd><time datetime="2026-01-15">January 15, 2026</time></dd>
+
+        <dt>Online Status</dt>
+        <dd><data value="online"><span aria-hidden="true">&#9679;</span> Online</data></dd>
+      </dl>
+    </section>
+
+    <hr>
+
+    <!-- Edit Profile Form -->
+    <section id="edit-profile-section" class="edit-profile-section" aria-labelledby="edit-profile-heading">
+      <h2 id="edit-profile-heading">Edit Profile Information</h2>
+      <form
+        id="edit-profile-form"
+        action="#"
+        method="post"
+        enctype="multipart/form-data"
+        data-api-endpoint="/api/users/profile"
+      >
+        <fieldset>
+          <legend>Update Your Profile</legend>
+
+          <p class="form-field">
+            <label for="profile-picture-upload">Profile Picture Upload</label>
+            <input
+              type="file"
+              id="profile-picture-upload"
+              name="avatar"
+              accept="image/*"
+            >
+          </p>
+
+          <p class="form-field">
+            <label for="profile-full-name">Full Name</label>
+            <input
+              type="text"
+              id="profile-full-name"
+              name="fullName"
+              value="Alex Morgan"
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              required
+            >
+          </p>
+
+          <p class="form-field">
+            <label for="profile-username">Username</label>
+            <input
+              type="text"
+              id="profile-username"
+              name="username"
+              value="alexmorgan"
+              minlength="3"
+              maxlength="30"
+              pattern="[A-Za-z0-9_]+"
+              autocomplete="username"
+              required
+            >
+          </p>
+
+          <p class="form-field">
+            <label for="profile-email">Email Address</label>
+            <input
+              type="email"
+              id="profile-email"
+              name="email"
+              value="alex.morgan@example.com"
+              minlength="5"
+              maxlength="254"
+              autocomplete="email"
+              required
+            >
+          </p>
+
+          <p class="form-field">
+            <label for="profile-bio">About / Bio</label>
+            <textarea
+              id="profile-bio"
+              name="bio"
+              maxlength="300"
+              placeholder="Write a short bio about yourself..."
+            >Full Stack Engineering Intern building accessible and real-time web communication tools.</textarea>
+          </p>
+
+          <p class="form-field">
+            <label for="profile-status-select">Availability Status</label>
+            <select id="profile-status-select" name="status">
+              <option value="online" selected>Online</option>
+              <option value="away">Away</option>
+              <option value="offline">Appear Offline</option>
+            </select>
+          </p>
+
+          <p class="form-actions">
+            <button type="submit" id="save-profile-btn">Save Changes</button>
+          </p>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. <a href="settings.html">Account Settings</a> | <a href="dashboard.html">Dashboard</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create and manage group conversations on ChatConnect.">
+  <title>Groups &mdash; ChatConnect</title>
+</head>
+<body id="groups-page" class="page-app page-groups">
+  <!-- Application Header -->
+  <header id="app-header" class="app-header" data-current-user-id="user-101">
+    <p class="brand-identity">
+      <a href="dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+
+    <form id="global-search-form" class="global-search-form" role="search" action="search.html" method="get">
+      <label for="global-search-input">Global Search</label>
+      <input
+        type="search"
+        id="global-search-input"
+        name="q"
+        placeholder="Search messages, contacts, or groups..."
+        maxlength="100"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+      <ul>
+        <li><a href="notifications.html">Notifications (<data value="3">3 unread</data>)</a></li>
+      </ul>
+    </nav>
+
+    <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile avatar"
+          class="user-avatar"
+        >
+        <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+      <nav aria-label="Account menu">
+        <ul>
+          <li><a href="profile.html">View Profile</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="login.html">Logout</a></li>
+        </ul>
+      </nav>
+    </section>
+  </header>
+
+  <hr>
+
+  <!-- Navigation Sidebar -->
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+    <nav aria-label="Main workspace navigation">
+      <ul class="sidebar-nav-list">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">All Chats</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="groups.html" aria-current="page">Groups</a></li>
+        <li><a href="archived-chats.html">Archived Chats</a></li>
+        <li><a href="starred-messages.html">Starred Messages</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="help.html">Help and Support</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Main Groups Content -->
+  <main id="groups-main" class="groups-main">
+    <h1>Group Management</h1>
+    <p>Create new team channels, select members, and open existing group conversations.</p>
+
+    <!-- Create Group Form -->
+    <section id="create-group-section" class="create-group-section" aria-labelledby="create-group-heading">
+      <h2 id="create-group-heading">Create a New Group</h2>
+      <form
+        id="create-group-form"
+        action="#"
+        method="post"
+        enctype="multipart/form-data"
+        data-api-endpoint="/api/groups"
+      >
+        <fieldset>
+          <legend>Group Details &amp; Members</legend>
+
+          <p class="form-field">
+            <label for="group-name-input">Group Name</label>
+            <input
+              type="text"
+              id="group-name-input"
+              name="groupName"
+              placeholder="e.g., Full Stack Sprint 2"
+              minlength="3"
+              maxlength="80"
+              required
+            >
+          </p>
+
+          <p class="form-field">
+            <label for="group-description-input">Group Description</label>
+            <textarea
+              id="group-description-input"
+              name="groupDescription"
+              placeholder="Describe the purpose and topics of this group..."
+              minlength="10"
+              maxlength="500"
+              required
+            ></textarea>
+          </p>
+
+          <p class="form-field">
+            <label for="group-image-input">Group Image Upload</label>
+            <input
+              type="file"
+              id="group-image-input"
+              name="groupImage"
+              accept="image/*"
+            >
+          </p>
+
+          <fieldset id="group-member-selection">
+            <legend>Select Initial Members</legend>
+            <ul>
+              <li>
+                <input type="checkbox" id="member-sarah" name="members" value="user-202" checked>
+                <label for="member-sarah">Sarah Chen (@sarahchen) &mdash; Online</label>
+              </li>
+              <li>
+                <input type="checkbox" id="member-marcus" name="members" value="user-203" checked>
+                <label for="member-marcus">Marcus Johnson (@marcusj) &mdash; Online</label>
+              </li>
+              <li>
+                <input type="checkbox" id="member-priya" name="members" value="user-204">
+                <label for="member-priya">Priya Patel (@priyapatel) &mdash; Offline</label>
+              </li>
+              <li>
+                <input type="checkbox" id="member-david" name="members" value="user-205">
+                <label for="member-david">David Kim (@davidkim) &mdash; Online</label>
+              </li>
+              <li>
+                <input type="checkbox" id="member-elena" name="members" value="user-206">
+                <label for="member-elena">Elena Rostova (@elenarostova) &mdash; Offline</label>
+              </li>
+            </ul>
+          </fieldset>
+
+          <p class="form-actions">
+            <button type="submit" id="create-group-submit-btn">Create Group</button>
+          </p>
+        </fieldset>
+      </form>
+    </section>
+
+    <hr>
+
+    <!-- Existing Group List -->
+    <section id="existing-groups-section" class="existing-groups-section" aria-labelledby="existing-groups-heading">
+      <h2 id="existing-groups-heading">Existing Groups (3)</h2>
+      <ul class="groups-list">
+        <li>
+          <article class="group-card" data-group-id="grp-301">
+            <h3>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%23dcfce7%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%276%27%20fill%3D%27%23166534%27/%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%2720%27%20r%3D%275%27%20fill%3D%27%2315803d%27/%3E%3Cpath%20d%3D%27M8%2039c0-5.5%204.5-9.5%2010-9.5s10%204%2010%209.5M25%2039c0-4.5%203.2-8%207.5-8S40%2034.5%2040%2039%27%20fill%3D%27%23166534%27/%3E%3C/svg%3E"
+                alt="Frontend Engineering Team icon"
+                class="group-avatar"
+              >
+              Frontend Engineering Team
+            </h3>
+            <p>Collaboration hub for semantic HTML5, React components, accessibility audits, and UI architecture.</p>
+            <dl>
+              <dt>Member Count</dt>
+              <dd><data value="8">8 members</data> (5 online)</dd>
+              <dt>Group Administrator</dt>
+              <dd>Sarah Chen (@sarahchen)</dd>
+            </dl>
+            <p><a href="group-chat.html">Open Group Chat</a></p>
+          </article>
+        </li>
+
+        <li>
+          <article class="group-card" data-group-id="grp-302">
+            <h3>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%23dcfce7%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%276%27%20fill%3D%27%23166534%27/%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%2720%27%20r%3D%275%27%20fill%3D%27%2315803d%27/%3E%3Cpath%20d%3D%27M8%2039c0-5.5%204.5-9.5%2010-9.5s10%204%2010%209.5M25%2039c0-4.5%203.2-8%207.5-8S40%2034.5%2040%2039%27%20fill%3D%27%23166534%27/%3E%3C/svg%3E"
+                alt="Backend Architecture icon"
+                class="group-avatar"
+              >
+              Backend Architecture
+            </h3>
+            <p>Node.js, Express.js REST routes, JWT authentication middleware, and MongoDB schema design discussions.</p>
+            <dl>
+              <dt>Member Count</dt>
+              <dd><data value="6">6 members</data> (3 online)</dd>
+              <dt>Group Administrator</dt>
+              <dd>David Kim (@davidkim)</dd>
+            </dl>
+            <p><a href="group-chat.html">Open Group Chat</a></p>
+          </article>
+        </li>
+
+        <li>
+          <article class="group-card" data-group-id="grp-303">
+            <h3>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%23dcfce7%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%276%27%20fill%3D%27%23166534%27/%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%2720%27%20r%3D%275%27%20fill%3D%27%2315803d%27/%3E%3Cpath%20d%3D%27M8%2039c0-5.5%204.5-9.5%2010-9.5s10%204%2010%209.5M25%2039c0-4.5%203.2-8%207.5-8S40%2034.5%2040%2039%27%20fill%3D%27%23166534%27/%3E%3C/svg%3E"
+                alt="Design &amp; QA Review icon"
+                class="group-avatar"
+              >
+              Design &amp; QA Review
+            </h3>
+            <p>Cross-functional testing channel for validating user flows, accessibility compliance, and usability feedback.</p>
+            <dl>
+              <dt>Member Count</dt>
+              <dd><data value="5">5 members</data> (2 online)</dd>
+              <dt>Group Administrator</dt>
+              <dd>Alex Morgan (@alexmorgan)</dd>
+            </dl>
+            <p><a href="group-chat.html">Open Group Chat</a></p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. <a href="dashboard.html">Return to Dashboard</a> | <a href="help.html">Help &amp; Support</a></p>
+  </footer>
+</body>
+</html>

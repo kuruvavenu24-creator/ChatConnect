@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your ChatConnect contacts, view online and offline availability, and start new conversations.">
+  <title>Contacts &mdash; ChatConnect</title>
+</head>
+<body id="contacts-page" class="page-app page-contacts">
+  <!-- Application Header -->
+  <header id="app-header" class="app-header" data-current-user-id="user-101">
+    <p class="brand-identity">
+      <a href="dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+
+    <form id="global-search-form" class="global-search-form" role="search" action="search.html" method="get">
+      <label for="global-search-input">Global Search</label>
+      <input
+        type="search"
+        id="global-search-input"
+        name="q"
+        placeholder="Search messages, contacts, or groups..."
+        maxlength="100"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+      <ul>
+        <li><a href="notifications.html">Notifications (<data value="3">3 unread</data>)</a></li>
+      </ul>
+    </nav>
+
+    <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile avatar"
+          class="user-avatar"
+        >
+        <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+      <nav aria-label="Account menu">
+        <ul>
+          <li><a href="profile.html">View Profile</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="login.html">Logout</a></li>
+        </ul>
+      </nav>
+    </section>
+  </header>
+
+  <hr>
+
+  <!-- Navigation Sidebar -->
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+    <nav aria-label="Main workspace navigation">
+      <ul class="sidebar-nav-list">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">All Chats</a></li>
+        <li><a href="contacts.html" aria-current="page">Contacts</a></li>
+        <li><a href="groups.html">Groups</a></li>
+        <li><a href="archived-chats.html">Archived Chats</a></li>
+        <li><a href="starred-messages.html">Starred Messages</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="help.html">Help and Support</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Main Contacts Content -->
+  <main id="contacts-main" class="contacts-main">
+    <h1>Contacts</h1>
+    <p>Browse your contacts, check online availability, add new connections, and start conversations.</p>
+
+    <!-- Search Contacts -->
+    <section id="search-contacts-section" aria-labelledby="search-contacts-heading">
+      <h2 id="search-contacts-heading">Find a Contact</h2>
+      <form id="contacts-search-form" role="search" action="#all-contacts-section" method="get">
+        <label for="contacts-search-input">Search Contacts</label>
+        <input
+          type="search"
+          id="contacts-search-input"
+          name="contactQuery"
+          placeholder="Search by full name or @username..."
+          maxlength="100"
+        >
+        <button type="submit">Search Contacts</button>
+      </form>
+
+      <nav class="contacts-filter-nav" aria-label="Contact status filters">
+        <ul>
+          <li><a href="#all-contacts-section">All Contacts (5)</a></li>
+          <li><a href="#online-contacts-section">Online Contacts (3)</a></li>
+          <li><a href="#offline-contacts-section">Offline Contacts (2)</a></li>
+          <li><a href="#add-contact-section">Add New Contact</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <hr>
+
+    <!-- All Contacts Section -->
+    <section id="all-contacts-section" class="contacts-directory" aria-labelledby="all-contacts-heading">
+      <h2 id="all-contacts-heading">All Contacts (5)</h2>
+
+      <!-- Online Contacts -->
+      <section id="online-contacts-section" aria-labelledby="online-contacts-heading">
+        <h3 id="online-contacts-heading">Online Contacts (3)</h3>
+        <ul class="contact-list">
+          <li>
+            <article class="contact-card" data-user-id="user-202" data-status="online">
+              <h4>Sarah Chen</h4>
+              <p>
+                <img
+                  src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                  alt="Sarah Chen avatar"
+                  class="contact-avatar"
+                >
+              </p>
+              <dl>
+                <dt>Username</dt>
+                <dd>@sarahchen</dd>
+                <dt>Status</dt>
+                <dd><data value="online"><span aria-hidden="true">&#9679;</span> Online</data></dd>
+                <dt>Last Seen</dt>
+                <dd>Active now (<time datetime="2026-12-03T10:02">10:02 AM</time>)</dd>
+              </dl>
+              <p><a href="chat.html">Start Conversation</a></p>
+            </article>
+          </li>
+
+          <li>
+            <article class="contact-card" data-user-id="user-203" data-status="online">
+              <h4>Marcus Johnson</h4>
+              <p>
+                <img
+                  src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                  alt="Marcus Johnson avatar"
+                  class="contact-avatar"
+                >
+              </p>
+              <dl>
+                <dt>Username</dt>
+                <dd>@marcusj</dd>
+                <dt>Status</dt>
+                <dd><data value="online"><span aria-hidden="true">&#9679;</span> Online</data></dd>
+                <dt>Last Seen</dt>
+                <dd>Active now (<time datetime="2026-12-03T09:59">9:59 AM</time>)</dd>
+              </dl>
+              <p><a href="chat.html">Start Conversation</a></p>
+            </article>
+          </li>
+
+          <li>
+            <article class="contact-card" data-user-id="user-205" data-status="online">
+              <h4>David Kim</h4>
+              <p>
+                <img
+                  src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                  alt="David Kim avatar"
+                  class="contact-avatar"
+                >
+              </p>
+              <dl>
+                <dt>Username</dt>
+                <dd>@davidkim</dd>
+                <dt>Status</dt>
+                <dd><data value="online"><span aria-hidden="true">&#9679;</span> Online</data></dd>
+                <dt>Last Seen</dt>
+                <dd>Active now (<time datetime="2026-12-03T10:00">10:00 AM</time>)</dd>
+              </dl>
+              <p><a href="chat.html">Start Conversation</a></p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Offline Contacts -->
+      <section id="offline-contacts-section" aria-labelledby="offline-contacts-heading">
+        <h3 id="offline-contacts-heading">Offline Contacts (2)</h3>
+        <ul class="contact-list">
+          <li>
+            <article class="contact-card" data-user-id="user-204" data-status="offline">
+              <h4>Priya Patel</h4>
+              <p>
+                <img
+                  src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                  alt="Priya Patel avatar"
+                  class="contact-avatar"
+                >
+              </p>
+              <dl>
+                <dt>Username</dt>
+                <dd>@priyapatel</dd>
+                <dt>Status</dt>
+                <dd><data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data></dd>
+                <dt>Last Seen</dt>
+                <dd><time datetime="2026-12-02T20:15">Yesterday, 8:15 PM</time></dd>
+              </dl>
+              <p><a href="chat.html">Start Conversation</a></p>
+            </article>
+          </li>
+
+          <li>
+            <article class="contact-card" data-user-id="user-206" data-status="offline">
+              <h4>Elena Rostova</h4>
+              <p>
+                <img
+                  src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                  alt="Elena Rostova avatar"
+                  class="contact-avatar"
+                >
+              </p>
+              <dl>
+                <dt>Username</dt>
+                <dd>@elenarostova</dd>
+                <dt>Status</dt>
+                <dd><data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data></dd>
+                <dt>Last Seen</dt>
+                <dd><time datetime="2026-12-01T17:40">Dec 1, 2026, 5:40 PM</time></dd>
+              </dl>
+              <p><a href="chat.html">Start Conversation</a></p>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </section>
+
+    <hr>
+
+    <!-- Add Contact Form -->
+    <section id="add-contact-section" class="add-contact-section" aria-labelledby="add-contact-heading">
+      <h2 id="add-contact-heading">Add a New Contact</h2>
+      <form id="add-contact-form" action="#" method="post" data-api-endpoint="/api/contacts">
+        <fieldset>
+          <legend>Send Contact Request</legend>
+
+          <p class="form-field">
+            <label for="add-contact-identifier">Contact Username or Email</label>
+            <input
+              type="text"
+              id="add-contact-identifier"
+              name="contactIdentifier"
+              placeholder="e.g., @jordanlee or jordan.lee@example.com"
+              minlength="3"
+              maxlength="100"
+              required
+            >
+          </p>
+
+          <p class="form-field">
+            <label for="add-contact-note">Invitation Note (Optional)</label>
+            <textarea
+              id="add-contact-note"
+              name="invitationNote"
+              placeholder="Hi! Let's connect on ChatConnect."
+              maxlength="250"
+            ></textarea>
+          </p>
+
+          <p class="form-actions">
+            <button type="submit" id="add-contact-submit-btn">Send Contact Request</button>
+          </p>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. <a href="dashboard.html">Return to Dashboard</a> | <a href="help.html">Help &amp; Support</a></p>
+  </footer>
+</body>
+</html>

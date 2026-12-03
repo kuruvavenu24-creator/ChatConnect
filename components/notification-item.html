@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reusable HTML5 template for the ChatConnect Notification Item component.">
+  <title>Component Template: Notification Item &mdash; ChatConnect</title>
+</head>
+<body id="component-notification-item-preview" class="component-preview">
+  <!--
+    Component Template: NotificationItem (Future React Component: src/components/NotificationItem.jsx)
+    Future React Props Mapping:
+      - notificationId: data-notification-id
+      - type: "message" | "group" | "contact-request" (data-type)
+      - isRead: boolean (data-read)
+      - onMarkAsRead: callback triggered by the Mark as Read button
+  -->
+  <main id="component-doc-main">
+    <h1>Component Template: Notification Item</h1>
+    <p>
+      Standalone HTML5 reference template for an individual notification entry used in the Notifications Center.
+    </p>
+    <p><a href="../pages/notifications.html">View in Notifications Center</a> | <a href="../pages/dashboard.html">Dashboard</a></p>
+
+    <hr>
+
+    <section aria-labelledby="notification-template-preview-heading">
+      <h2 id="notification-template-preview-heading">Component Markup</h2>
+
+      <article class="notification-item notification-unread" data-notification-id="notif-01" data-type="message" data-read="false">
+        <h3>New Direct Message from Sarah Chen</h3>
+        <p>Sarah Chen sent: &ldquo;Can we review the Socket.io event schema before lunch?&rdquo;</p>
+        <p>
+          <small>
+            <time datetime="2026-12-03T09:58">Today, 9:58 AM</time> &bull;
+            Status: <data value="unread">Unread</data>
+          </small>
+        </p>
+        <p>
+          <a href="../pages/chat.html#msg-009">Open Conversation</a> |
+          <button type="button" data-action="mark-as-read" data-notification-id="notif-01">Mark as Read</button>
+        </p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

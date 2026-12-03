@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reusable HTML5 template for the ChatConnect Conversation List Item component.">
+  <title>Component Template: Conversation List Item &mdash; ChatConnect</title>
+</head>
+<body id="component-conversation-item-preview" class="component-preview">
+  <!--
+    Component Template: ConversationItem (Future React Component: src/components/ConversationItem.jsx)
+    Future React Props Mapping:
+      - conversationId: data-conversation-id
+      - userId: data-user-id (or groupId for group chats)
+      - conversationType: "direct" | "group" (data-conversation-type)
+      - unreadCount: data-unread-count
+      - status: "online" | "offline" (data-status)
+  -->
+  <main id="component-doc-main">
+    <h1>Component Template: Conversation List Item</h1>
+    <p>
+      Standalone HTML5 reference template for a single conversation item in the chat sidebar and dashboard recent chats list.
+    </p>
+    <p><a href="../pages/chat.html">View in Direct Chat</a> | <a href="../pages/dashboard.html">View in Dashboard</a></p>
+
+    <hr>
+
+    <section aria-labelledby="conversation-template-preview-heading">
+      <h2 id="conversation-template-preview-heading">Component Markup</h2>
+
+      <article
+        class="conversation-item"
+        data-conversation-id="conv-101"
+        data-user-id="user-202"
+        data-conversation-type="direct"
+        data-unread-count="2"
+        data-status="online"
+      >
+        <h3>
+          <a href="../pages/chat.html#active-conversation">
+            <img
+              src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+              alt="Sarah Chen avatar"
+              class="conversation-avatar"
+            >
+            Sarah Chen
+          </a>
+        </h3>
+        <p class="conversation-status">
+          Status: <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+        </p>
+        <p class="conversation-preview">
+          Last message: &ldquo;Can we review the Socket.io event schema before lunch?&rdquo;
+        </p>
+        <p class="conversation-meta">
+          <time datetime="2026-12-03T09:58">9:58 AM</time> &bull;
+          Unread: <data class="unread-badge" value="2">2</data>
+        </p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

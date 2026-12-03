@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reusable HTML5 template for the ChatConnect Application Header component.">
+  <title>Component Template: Application Header &mdash; ChatConnect</title>
+</head>
+<body id="component-header-preview" class="component-preview">
+  <!--
+    Component Template: AppHeader (Future React Component: src/components/Header.jsx)
+    Note: Standalone HTML5 does not natively import HTML partials without JavaScript or a build pipeline.
+    Each page under pages/ embeds this structure directly so every page renders independently.
+    Future React Props Mapping:
+      - currentUser: { id (data-current-user-id), fullName, username, avatarUrl, status }
+      - unreadNotificationCount: data-unread-notifications
+      - onSearchSubmit: global search form query parameter "q"
+  -->
+  <main id="component-doc-main">
+    <h1>Component Template: Application Header</h1>
+    <p>
+      Standalone HTML5 reference template for the authenticated <strong>AppHeader</strong> component.
+      Intended for conversion to React JSX in Phase 2 while keeping every Phase 1 page independently renderable.
+    </p>
+    <p><a href="../pages/dashboard.html">View in Dashboard</a> | <a href="../index.html">Landing Page</a></p>
+
+    <hr>
+
+    <section aria-labelledby="header-template-preview-heading">
+      <h2 id="header-template-preview-heading">Component Markup</h2>
+
+      <header id="app-header" class="app-header" data-current-user-id="user-101">
+        <p class="brand-identity">
+          <a href="../pages/dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+            <img
+              src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+              alt="ChatConnect logo"
+              class="brand-logo"
+            >
+            <strong>ChatConnect</strong>
+          </a>
+        </p>
+
+        <form id="global-search-form" class="global-search-form" role="search" action="../pages/search.html" method="get">
+          <label for="global-search-input">Global Search</label>
+          <input
+            type="search"
+            id="global-search-input"
+            name="q"
+            placeholder="Search messages, contacts, or groups..."
+            maxlength="100"
+          >
+          <button type="submit">Search</button>
+        </form>
+
+        <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+          <ul>
+            <li>
+              <a href="../pages/notifications.html" class="notification-link" data-unread-notifications="3">
+                Notifications (<data value="3">3 unread</data>)
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+          <p>
+            <img
+              src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+              alt="Alex Morgan profile avatar"
+              class="user-avatar"
+            >
+            <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+            <data value="online" class="status-indicator"><span aria-hidden="true">&#9679;</span> Online</data>
+          </p>
+          <nav aria-label="Account menu">
+            <ul>
+              <li><a href="../pages/profile.html">View Profile</a></li>
+              <li><a href="../pages/settings.html">Account Settings</a></li>
+              <li><a href="../pages/login.html">Logout</a></li>
+            </ul>
+          </nav>
+        </section>
+      </header>
+    </section>
+  </main>
+</body>
+</html>

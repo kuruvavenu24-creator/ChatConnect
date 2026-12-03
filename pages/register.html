@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a new ChatConnect account for instant direct messaging and team collaboration.">
+  <title>Create Account &mdash; ChatConnect</title>
+</head>
+<body id="register-page" class="page-auth page-register">
+  <!-- Auth Header -->
+  <header id="auth-header" class="auth-header">
+    <p class="brand-identity">
+      <a href="../index.html" class="brand-link" aria-label="ChatConnect Home">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+    <nav aria-label="Authentication navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="login.html">Log In</a></li>
+        <li><a href="help.html">Help &amp; Support</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <hr>
+
+  <!-- Main Registration Section -->
+  <main id="register-main" class="auth-main">
+    <section id="register-section" class="auth-card" aria-labelledby="register-heading">
+      <h1 id="register-heading">Create Your ChatConnect Account</h1>
+      <p class="auth-subtitle">
+        Join ChatConnect to connect with contacts, organize groups, and message in real time.
+      </p>
+
+      <form
+        id="register-form"
+        class="auth-form"
+        action="#"
+        method="post"
+        data-api-endpoint="/api/auth/register"
+      >
+        <fieldset>
+          <legend>Personal &amp; Account Details</legend>
+
+          <p class="form-field">
+            <label for="register-full-name">Full Name</label>
+            <input
+              type="text"
+              id="register-full-name"
+              name="fullName"
+              placeholder="Alex Morgan"
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              required
+            >
+          </p>
+
+          <p class="form-field">
+            <label for="register-username">Username</label>
+            <input
+              type="text"
+              id="register-username"
+              name="username"
+              placeholder="alexmorgan"
+              minlength="3"
+              maxlength="30"
+              pattern="[A-Za-z0-9_]+"
+              aria-describedby="username-hint"
+              autocomplete="username"
+              required
+            >
+            <small id="username-hint">3&ndash;30 characters. Use letters, numbers, or underscores only.</small>
+          </p>
+
+          <p class="form-field">
+            <label for="register-email">Email Address</label>
+            <input
+              type="email"
+              id="register-email"
+              name="email"
+              placeholder="alex.morgan@example.com"
+              minlength="5"
+              maxlength="254"
+              autocomplete="email"
+              required
+            >
+          </p>
+
+          <p class="form-field">
+            <label for="register-password">Password</label>
+            <input
+              type="password"
+              id="register-password"
+              name="password"
+              placeholder="Create a strong password"
+              minlength="8"
+              maxlength="128"
+              aria-describedby="password-hint"
+              autocomplete="new-password"
+              required
+            >
+            <small id="password-hint">Minimum 8 characters (up to 128 characters).</small>
+          </p>
+
+          <p class="form-field">
+            <label for="register-confirm-password">Confirm Password</label>
+            <input
+              type="password"
+              id="register-confirm-password"
+              name="confirmPassword"
+              placeholder="Re-enter your password"
+              minlength="8"
+              maxlength="128"
+              autocomplete="new-password"
+              required
+            >
+          </p>
+
+          <p class="form-field form-checkbox">
+            <input
+              type="checkbox"
+              id="register-terms"
+              name="acceptTerms"
+              value="accepted"
+              required
+            >
+            <label for="register-terms">
+              I agree to the ChatConnect Terms of Service and Privacy Guidelines
+              (<a href="help.html#privacy-security-info">Read privacy information</a>).
+            </label>
+          </p>
+
+          <p class="form-actions">
+            <button type="submit" id="register-submit-btn" class="btn-primary">Create Account</button>
+          </p>
+        </fieldset>
+      </form>
+
+      <nav class="auth-secondary-links" aria-label="Login navigation">
+        <ul>
+          <li>Already have an account? <a href="login.html">Log in here</a></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="auth-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. All rights reserved.</p>
+    <nav aria-label="Footer navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="help.html">Help Center</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

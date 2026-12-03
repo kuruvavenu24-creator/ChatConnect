@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Group chat conversation view on ChatConnect with group metadata, sender-labeled messages, composer, and member directory.">
+  <title>Group Chat: Frontend Engineering Team &mdash; ChatConnect</title>
+</head>
+<body id="group-chat-page" class="page-app page-group-chat">
+  <!-- Application Header -->
+  <header id="app-header" class="app-header" data-current-user-id="user-101">
+    <p class="brand-identity">
+      <a href="dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+
+    <form id="global-search-form" class="global-search-form" role="search" action="search.html" method="get">
+      <label for="global-search-input">Global Search</label>
+      <input
+        type="search"
+        id="global-search-input"
+        name="q"
+        placeholder="Search messages, contacts, or groups..."
+        maxlength="100"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+      <ul>
+        <li><a href="notifications.html">Notifications (<data value="3">3 unread</data>)</a></li>
+      </ul>
+    </nav>
+
+    <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile avatar"
+          class="user-avatar"
+        >
+        <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+      <nav aria-label="Account menu">
+        <ul>
+          <li><a href="profile.html">View Profile</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="login.html">Logout</a></li>
+        </ul>
+      </nav>
+    </section>
+  </header>
+
+  <hr>
+
+  <!-- Navigation Sidebar -->
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+    <nav aria-label="Main workspace navigation">
+      <ul class="sidebar-nav-list">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">All Chats</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="groups.html" aria-current="page">Groups</a></li>
+        <li><a href="archived-chats.html">Archived Chats</a></li>
+        <li><a href="starred-messages.html">Starred Messages</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="help.html">Help and Support</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Main Group Chat Area -->
+  <main id="group-chat-main" class="group-chat-main" data-group-id="grp-301" data-conversation-id="conv-grp-301">
+    <!-- Group Header -->
+    <header id="group-chat-header" class="group-chat-header">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%23dcfce7%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%276%27%20fill%3D%27%23166534%27/%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%2720%27%20r%3D%275%27%20fill%3D%27%2315803d%27/%3E%3Cpath%20d%3D%27M8%2039c0-5.5%204.5-9.5%2010-9.5s10%204%2010%209.5M25%2039c0-4.5%203.2-8%207.5-8S40%2034.5%2040%2039%27%20fill%3D%27%23166534%27/%3E%3C/svg%3E"
+          alt="Frontend Engineering Team group avatar"
+          class="group-avatar"
+        >
+      </p>
+      <h1>Frontend Engineering Team</h1>
+      <p class="group-description">
+        Collaboration hub for semantic HTML5, React components, accessibility audits, and UI architecture.
+      </p>
+      <p class="group-stats">
+        Members: <data value="8">8 members</data> &bull;
+        Online now: <data value="5">5 members online</data>
+      </p>
+      <nav aria-label="Group navigation">
+        <ul>
+          <li><a href="#group-info-section">Group Information &amp; Members</a></li>
+          <li><a href="groups.html">All Groups</a></li>
+          <li><a href="settings.html">Group &amp; Notification Settings</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <hr>
+
+    <!-- Group Message History -->
+    <section id="group-message-history" class="message-history" aria-labelledby="group-messages-heading">
+      <h2 id="group-messages-heading">Group Message History</h2>
+
+      <h3 class="date-separator"><time datetime="2026-12-03">Today &mdash; December 3, 2026</time></h3>
+
+      <ol class="messages-list">
+        <li>
+          <article
+            id="grp-msg-001"
+            class="message-item message-system"
+            data-message-id="grp-msg-001"
+            data-message-type="system"
+          >
+            <h4>System Notice</h4>
+            <p>Sarah Chen updated the group topic to &ldquo;Phase 1: Semantic HTML5 Architecture Review&rdquo;.</p>
+            <p><small><time datetime="2026-12-03T08:45">8:45 AM</time></small></p>
+          </article>
+        </li>
+
+        <li>
+          <article
+            id="grp-msg-002"
+            class="message-item message-received"
+            data-message-id="grp-msg-002"
+            data-sender-id="user-202"
+            data-message-type="text"
+            data-direction="received"
+          >
+            <h4>Sarah Chen (@sarahchen) &mdash; Group Admin</h4>
+            <p>Good morning team! Let us make sure every page uses semantic landmarks and valid relative links.</p>
+            <p><small><time datetime="2026-12-03T09:05">9:05 AM</time></small></p>
+          </article>
+        </li>
+
+        <li>
+          <article
+            id="grp-msg-003"
+            class="message-item message-received message-forwarded"
+            data-message-id="grp-msg-003"
+            data-sender-id="user-203"
+            data-message-type="forwarded"
+            data-direction="received"
+          >
+            <h4>Marcus Johnson (@marcusj) &mdash; Forwarded</h4>
+            <p><em>Forwarded from David Kim:</em></p>
+            <blockquote class="forwarded-quote">
+              <p>&ldquo;All API endpoint naming conventions for /api/auth, /api/conversations, and /api/groups are now documented.&rdquo;</p>
+            </blockquote>
+            <p><small><time datetime="2026-12-03T09:18">9:18 AM</time></small></p>
+          </article>
+        </li>
+
+        <li>
+          <article
+            id="grp-msg-004"
+            class="message-item message-sent message-reply"
+            data-message-id="grp-msg-004"
+            data-sender-id="user-101"
+            data-message-type="reply"
+            data-reply-to-id="grp-msg-002"
+            data-direction="sent"
+          >
+            <h4>You &mdash; Alex Morgan (@alexmorgan)</h4>
+            <blockquote class="reply-quote" cite="#grp-msg-002">
+              <p><strong>Replying to <a href="#grp-msg-002">Sarah Chen</a>:</strong> &ldquo;Let us make sure every page uses semantic landmarks and valid relative links.&rdquo;</p>
+            </blockquote>
+            <p>Verified across all dashboard, chat, group, profile, and settings pages. Ready for review!</p>
+            <p>
+              <small>
+                <time datetime="2026-12-03T09:30">9:30 AM</time> &bull;
+                Delivery: <data value="delivered">Delivered to 7 members</data> &bull;
+                Read: <data value="read">Seen by 5 members</data>
+              </small>
+            </p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <!-- Group Message Composer -->
+    <section id="group-message-composer" class="message-composer" aria-labelledby="group-composer-heading">
+      <h2 id="group-composer-heading">Send Message to Frontend Engineering Team</h2>
+
+      <aside id="group-reply-preview" class="reply-preview" aria-labelledby="group-reply-heading" data-reply-to="grp-msg-003">
+        <h3 id="group-reply-heading">Replying to Marcus Johnson</h3>
+        <blockquote>
+          <p>&ldquo;All API endpoint naming conventions for /api/auth, /api/conversations, and /api/groups are now documented.&rdquo;</p>
+        </blockquote>
+        <p><button type="button" data-action="cancel-reply">Clear Reply</button></p>
+      </aside>
+
+      <form
+        id="group-composer-form"
+        action="#"
+        method="post"
+        enctype="multipart/form-data"
+        data-api-endpoint="/api/groups/grp-301/messages"
+        data-group-id="grp-301"
+      >
+        <p class="form-field">
+          <label for="group-message-input">Group Message</label>
+          <textarea
+            id="group-message-input"
+            name="messageBody"
+            placeholder="Message Frontend Engineering Team..."
+            minlength="1"
+            maxlength="2000"
+            aria-describedby="group-message-hint"
+            required
+          ></textarea>
+          <small id="group-message-hint">Maximum 2,000 characters.</small>
+        </p>
+
+        <p class="form-field">
+          <label for="group-attachment-input">Attach File</label>
+          <input
+            type="file"
+            id="group-attachment-input"
+            name="attachment"
+            accept="image/*,.pdf,.doc,.docx,.txt"
+          >
+        </p>
+
+        <p class="composer-actions">
+          <button type="button" data-action="attach-file">Attach File</button>
+          <button type="button" data-action="insert-emoji">Insert Emoji</button>
+          <button type="submit">Send to Group</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Group Information Section -->
+  <aside id="group-info-section" class="group-info-panel" aria-labelledby="group-info-heading" data-group-id="grp-301">
+    <h2 id="group-info-heading">Group Information</h2>
+
+    <section aria-labelledby="group-admin-heading">
+      <h3 id="group-admin-heading">Group Administration</h3>
+      <dl>
+        <dt>Group Name</dt>
+        <dd>Frontend Engineering Team</dd>
+        <dt>Group Administrator</dt>
+        <dd>Sarah Chen (@sarahchen)</dd>
+        <dt>Total Members</dt>
+        <dd><data value="8">8</data> (<data value="5">5 online</data>)</dd>
+        <dt>Created On</dt>
+        <dd><time datetime="2026-10-15">October 15, 2026</time></dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="group-members-heading">
+      <h3 id="group-members-heading">Member List</h3>
+      <ul class="group-members-list">
+        <li data-user-id="user-202">
+          <strong>Sarah Chen</strong> (@sarahchen) &mdash; <em>Administrator</em> &mdash;
+          <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+        </li>
+        <li data-user-id="user-101">
+          <strong>Alex Morgan</strong> (@alexmorgan) &mdash; <em>You</em> &mdash;
+          <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+        </li>
+        <li data-user-id="user-203">
+          <strong>Marcus Johnson</strong> (@marcusj) &mdash;
+          <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+        </li>
+        <li data-user-id="user-205">
+          <strong>David Kim</strong> (@davidkim) &mdash;
+          <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+        </li>
+        <li data-user-id="user-207">
+          <strong>Jordan Lee</strong> (@jordanlee) &mdash;
+          <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+        </li>
+        <li data-user-id="user-204">
+          <strong>Priya Patel</strong> (@priyapatel) &mdash;
+          <data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data>
+        </li>
+        <li data-user-id="user-206">
+          <strong>Elena Rostova</strong> (@elenarostova) &mdash;
+          <data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data>
+        </li>
+        <li data-user-id="user-208">
+          <strong>Noah Alvarez</strong> (@noahalvarez) &mdash;
+          <data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data>
+        </li>
+      </ul>
+    </section>
+
+    <nav aria-label="Group management navigation">
+      <ul>
+        <li><a href="groups.html">Manage Groups</a></li>
+        <li><a href="settings.html#notification-preferences">Group Notification Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. <a href="dashboard.html">Return to Dashboard</a> | <a href="help.html">Help &amp; Support</a></p>
+  </footer>
+</body>
+</html>

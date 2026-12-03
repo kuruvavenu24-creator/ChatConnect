@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChatConnect real-time messaging workspace with conversation list, active chat header, full message history states, and accessible message composer.">
+  <title>Direct Chat &mdash; ChatConnect</title>
+</head>
+<body id="chat-page" class="page-app page-chat">
+  <!-- Application Header -->
+  <header id="app-header" class="app-header" data-current-user-id="user-101">
+    <p class="brand-identity">
+      <a href="dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+
+    <form id="global-search-form" class="global-search-form" role="search" action="search.html" method="get">
+      <label for="global-search-input">Global Search</label>
+      <input
+        type="search"
+        id="global-search-input"
+        name="q"
+        placeholder="Search messages, contacts, or groups..."
+        maxlength="100"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+      <ul>
+        <li>
+          <a href="notifications.html" class="notification-link" data-unread-notifications="3">
+            Notifications (<data value="3">3 unread</data>)
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile avatar"
+          class="user-avatar"
+        >
+        <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+        <data value="online" class="status-indicator"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+      <nav aria-label="Account menu">
+        <ul>
+          <li><a href="profile.html">View Profile</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="login.html">Logout</a></li>
+        </ul>
+      </nav>
+    </section>
+  </header>
+
+  <hr>
+
+  <!-- Primary Workspace Navigation Sidebar -->
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+    <nav aria-label="Main workspace navigation">
+      <ul class="sidebar-nav-list">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html" aria-current="page">All Chats</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="groups.html">Groups</a></li>
+        <li><a href="archived-chats.html">Archived Chats</a></li>
+        <li><a href="starred-messages.html">Starred Messages</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="help.html">Help and Support</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Main Chat Workspace -->
+  <main id="chat-main" class="chat-workspace">
+    <h1>Chat Workspace</h1>
+
+    <!-- A. Conversation Sidebar -->
+    <section id="conversation-sidebar" class="conversation-sidebar" aria-labelledby="conversations-heading">
+      <h2 id="conversations-heading">Conversations</h2>
+
+      <form id="conversation-search-form" class="conversation-search-form" role="search" action="#all-conversations-list" method="get">
+        <label for="conversation-search-input">Search Conversations</label>
+        <input
+          type="search"
+          id="conversation-search-input"
+          name="conversationQuery"
+          placeholder="Search by contact name or message..."
+          maxlength="100"
+        >
+        <button type="submit">Filter</button>
+      </form>
+
+      <nav class="conversation-actions-nav" aria-label="Conversation filters and actions">
+        <ul>
+          <li><a href="contacts.html" class="new-conversation-link">New Conversation</a></li>
+          <li><a href="#all-conversations-section">All Conversations (5)</a></li>
+          <li><a href="#unread-conversations-section">Unread Conversations (2)</a></li>
+          <li><a href="#group-conversations-section">Group Conversations (2)</a></li>
+        </ul>
+      </nav>
+
+      <!-- All Conversations List -->
+      <section id="all-conversations-section" class="conversation-group" aria-labelledby="all-conversations-heading">
+        <h3 id="all-conversations-heading">All Conversations</h3>
+        <ul id="all-conversations-list" class="conversation-list">
+          <li>
+            <article
+              class="conversation-item conversation-active"
+              data-conversation-id="conv-101"
+              data-user-id="user-202"
+              data-conversation-type="direct"
+              data-unread-count="2"
+              data-status="online"
+            >
+              <h4>
+                <a href="#active-conversation" aria-current="true">
+                  <img
+                    src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                    alt="Sarah Chen avatar"
+                    class="conversation-avatar"
+                  >
+                  Sarah Chen
+                </a>
+              </h4>
+              <p class="conversation-status">
+                Status: <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+              </p>
+              <p class="conversation-preview">Last message: &ldquo;Can we review the Socket.io event schema before lunch?&rdquo;</p>
+              <p class="conversation-meta">
+                <time datetime="2026-12-03T09:58">9:58 AM</time> &bull;
+                Unread: <data class="unread-badge" value="2">2</data>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article
+              class="conversation-item"
+              data-conversation-id="conv-102"
+              data-user-id="user-203"
+              data-conversation-type="direct"
+              data-unread-count="0"
+              data-status="online"
+            >
+              <h4>
+                <a href="#active-conversation">
+                  <img
+                    src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                    alt="Marcus Johnson avatar"
+                    class="conversation-avatar"
+                  >
+                  Marcus Johnson
+                </a>
+              </h4>
+              <p class="conversation-status">
+                Status: <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+              </p>
+              <p class="conversation-preview">Last message: &ldquo;Forwarded the accessibility checklist to the group.&rdquo;</p>
+              <p class="conversation-meta">
+                <time datetime="2026-12-03T09:12">9:12 AM</time> &bull;
+                Unread: <data class="unread-badge" value="0">0</data>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article
+              class="conversation-item"
+              data-conversation-id="conv-103"
+              data-user-id="user-204"
+              data-conversation-type="direct"
+              data-unread-count="0"
+              data-status="offline"
+            >
+              <h4>
+                <a href="#active-conversation">
+                  <img
+                    src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                    alt="Priya Patel avatar"
+                    class="conversation-avatar"
+                  >
+                  Priya Patel
+                </a>
+              </h4>
+              <p class="conversation-status">
+                Status: <data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data>
+              </p>
+              <p class="conversation-preview">Last message: &ldquo;Thanks! I have uploaded the MongoDB schema notes.&rdquo;</p>
+              <p class="conversation-meta">
+                <time datetime="2026-12-02T18:45">Yesterday</time> &bull;
+                Unread: <data class="unread-badge" value="0">0</data>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article
+              class="conversation-item"
+              data-conversation-id="conv-104"
+              data-user-id="user-205"
+              data-conversation-type="direct"
+              data-unread-count="1"
+              data-status="online"
+            >
+              <h4>
+                <a href="#active-conversation">
+                  <img
+                    src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                    alt="David Kim avatar"
+                    class="conversation-avatar"
+                  >
+                  David Kim
+                </a>
+              </h4>
+              <p class="conversation-status">
+                Status: <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+              </p>
+              <p class="conversation-preview">Last message: &ldquo;JWT middleware draft is ready for testing.&rdquo;</p>
+              <p class="conversation-meta">
+                <time datetime="2026-12-02T15:20">Yesterday</time> &bull;
+                Unread: <data class="unread-badge" value="1">1</data>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article
+              class="conversation-item"
+              data-conversation-id="conv-105"
+              data-user-id="user-206"
+              data-conversation-type="direct"
+              data-unread-count="0"
+              data-status="offline"
+            >
+              <h4>
+                <a href="#active-conversation">
+                  <img
+                    src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                    alt="Elena Rostova avatar"
+                    class="conversation-avatar"
+                  >
+                  Elena Rostova
+                </a>
+              </h4>
+              <p class="conversation-status">
+                Status: <data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data>
+              </p>
+              <p class="conversation-preview">Last message: &ldquo;Let&rsquo;s finalize the component wireframes tomorrow.&rdquo;</p>
+              <p class="conversation-meta">
+                <time datetime="2026-12-01T11:05">Dec 1, 2026</time> &bull;
+                Unread: <data class="unread-badge" value="0">0</data>
+              </p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Unread Conversations Filter Section -->
+      <section id="unread-conversations-section" class="conversation-group" aria-labelledby="unread-conversations-heading">
+        <h3 id="unread-conversations-heading">Unread Conversations</h3>
+        <ul>
+          <li><a href="#active-conversation">Sarah Chen</a> &mdash; <data value="2">2 unread messages</data></li>
+          <li><a href="#active-conversation">David Kim</a> &mdash; <data value="1">1 unread message</data></li>
+        </ul>
+      </section>
+
+      <!-- Group Conversations Filter Section -->
+      <section id="group-conversations-section" class="conversation-group" aria-labelledby="group-conversations-heading">
+        <h3 id="group-conversations-heading">Group Conversations</h3>
+        <ul>
+          <li>
+            <article class="conversation-item" data-conversation-id="conv-grp-301" data-group-id="grp-301" data-conversation-type="group" data-unread-count="3">
+              <h4>
+                <a href="group-chat.html">
+                  <img
+                    src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%23dcfce7%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%276%27%20fill%3D%27%23166534%27/%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%2720%27%20r%3D%275%27%20fill%3D%27%2315803d%27/%3E%3Cpath%20d%3D%27M8%2039c0-5.5%204.5-9.5%2010-9.5s10%204%2010%209.5M25%2039c0-4.5%203.2-8%207.5-8S40%2034.5%2040%2039%27%20fill%3D%27%23166534%27/%3E%3C/svg%3E"
+                    alt="Frontend Engineering Team group avatar"
+                    class="conversation-avatar"
+                  >
+                  Frontend Engineering Team
+                </a>
+              </h4>
+              <p>8 members (5 online) &bull; Last message at <time datetime="2026-12-03T09:30">9:30 AM</time> &bull; Unread: <data value="3">3</data></p>
+            </article>
+          </li>
+          <li>
+            <article class="conversation-item" data-conversation-id="conv-grp-302" data-group-id="grp-302" data-conversation-type="group" data-unread-count="0">
+              <h4>
+                <a href="group-chat.html">
+                  <img
+                    src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%23dcfce7%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%276%27%20fill%3D%27%23166534%27/%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%2720%27%20r%3D%275%27%20fill%3D%27%2315803d%27/%3E%3Cpath%20d%3D%27M8%2039c0-5.5%204.5-9.5%2010-9.5s10%204%2010%209.5M25%2039c0-4.5%203.2-8%207.5-8S40%2034.5%2040%2039%27%20fill%3D%27%23166534%27/%3E%3C/svg%3E"
+                    alt="Backend Architecture group avatar"
+                    class="conversation-avatar"
+                  >
+                  Backend Architecture
+                </a>
+              </h4>
+              <p>6 members (3 online) &bull; Last message at <time datetime="2026-12-02T19:00">Yesterday</time> &bull; Unread: <data value="0">0</data></p>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </section>
+
+    <hr>
+
+    <!-- Active Conversation Area -->
+    <section id="active-conversation" class="active-conversation" aria-labelledby="active-chat-heading" data-conversation-id="conv-101">
+      <!-- B. Active Conversation Header -->
+      <header id="active-chat-header" class="chat-header" data-conversation-id="conv-101" data-user-id="user-202">
+        <p class="chat-partner-identity">
+          <img
+            src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+            alt="Sarah Chen profile avatar"
+            class="chat-partner-avatar"
+          >
+        </p>
+        <h2 id="active-chat-heading">Sarah Chen</h2>
+        <p class="chat-partner-username">@sarahchen</p>
+        <p class="chat-partner-status">
+          Status: <data value="online"><span aria-hidden="true">&#9679;</span> Online</data> &bull;
+          <span class="last-seen-placeholder">Last seen: Active now (<time datetime="2026-12-03T10:02">10:02 AM</time>)</span>
+        </p>
+
+        <nav class="chat-header-controls" aria-label="Conversation call and utility actions">
+          <ul>
+            <li><button type="button" id="voice-call-btn" class="btn-call" data-action="voice-call" data-target-user="user-202">Voice Call</button></li>
+            <li><button type="button" id="video-call-btn" class="btn-call" data-action="video-call" data-target-user="user-202">Video Call</button></li>
+          </ul>
+        </nav>
+
+        <form id="in-chat-search-form" class="in-chat-search-form" role="search" action="#message-history" method="get">
+          <label for="in-chat-search-input">Search Within Conversation</label>
+          <input
+            type="search"
+            id="in-chat-search-input"
+            name="inChatQuery"
+            placeholder="Find messages in this chat..."
+            maxlength="100"
+          >
+          <button type="submit">Find</button>
+        </form>
+
+        <details id="conversation-more-options" class="more-options-menu">
+          <summary>More Conversation Options</summary>
+          <ul>
+            <li><a href="contacts.html">View Contact Details</a></li>
+            <li><a href="starred-messages.html">View Starred Messages</a></li>
+            <li><a href="archived-chats.html">Archive Conversation</a></li>
+            <li><a href="search.html">Open Global Search</a></li>
+            <li><button type="button" data-action="mute-conversation" data-conversation-id="conv-101">Mute Notifications</button></li>
+          </ul>
+        </details>
+      </header>
+
+      <hr>
+
+      <!-- C. Message History -->
+      <section id="message-history" class="message-history" aria-labelledby="message-history-heading" data-conversation-id="conv-101">
+        <h3 id="message-history-heading">Message History</h3>
+
+        <!-- Date Separator: Yesterday -->
+        <h4 class="date-separator">
+          <time datetime="2026-12-02">Yesterday &mdash; December 2, 2026</time>
+        </h4>
+
+        <ol class="messages-list">
+          <!-- 12. System Notification Message -->
+          <li>
+            <article
+              id="msg-001"
+              class="message-item message-system"
+              data-message-id="msg-001"
+              data-message-type="system"
+              data-conversation-id="conv-101"
+            >
+              <h5>System Notification</h5>
+              <p>Conversation initialized between Alex Morgan and Sarah Chen. Messages are ready for real-time delivery.</p>
+              <p><small><time datetime="2026-12-02T16:00">4:00 PM</time></small></p>
+            </article>
+          </li>
+
+          <!-- 1, 3, 4. Received Text Message with Timestamp -->
+          <li>
+            <article
+              id="msg-002"
+              class="message-item message-received"
+              data-message-id="msg-002"
+              data-sender-id="user-202"
+              data-message-type="text"
+              data-direction="received"
+            >
+              <h5>Sarah Chen <small>(Received)</small></h5>
+              <p>Hi Alex! Have you completed the semantic HTML5 structure for all ChatConnect pages?</p>
+              <p>
+                <small>
+                  Sent at <time datetime="2026-12-02T16:10">4:10 PM</time>
+                </small>
+              </p>
+            </article>
+          </li>
+
+          <!-- 1, 2, 4, 10, 11. Sent Text Message with Delivery Status and Read Receipt -->
+          <li>
+            <article
+              id="msg-003"
+              class="message-item message-sent"
+              data-message-id="msg-003"
+              data-sender-id="user-101"
+              data-message-type="text"
+              data-direction="sent"
+              data-delivery-status="delivered"
+              data-read-status="read"
+            >
+              <h5>You &mdash; Alex Morgan <small>(Sent)</small></h5>
+              <p>Yes! I am finalizing the direct chat and group chat interfaces with accessible labels and form validation.</p>
+              <p>
+                <small>
+                  Sent at <time datetime="2026-12-02T16:14">4:14 PM</time> &bull;
+                  Delivery: <data class="delivery-status" value="delivered">Delivered</data> &bull;
+                  Receipt: <data class="read-receipt" value="read">Read by Sarah Chen</data>
+                </small>
+              </p>
+            </article>
+          </li>
+
+          <!-- 6. Edited Message Indicator -->
+          <li>
+            <article
+              id="msg-004"
+              class="message-item message-sent message-edited"
+              data-message-id="msg-004"
+              data-sender-id="user-101"
+              data-message-type="text"
+              data-direction="sent"
+              data-edited="true"
+              data-delivery-status="delivered"
+              data-read-status="read"
+            >
+              <h5>You &mdash; Alex Morgan <small>(Sent)</small></h5>
+              <p>
+                I also created reusable component templates in the <code>components/</code> folder for future React conversion.
+                <span class="edited-indicator">(Edited)</span>
+              </p>
+              <p>
+                <small>
+                  Sent at <time datetime="2026-12-02T16:18">4:18 PM</time> &bull;
+                  Edited at <time datetime="2026-12-02T16:19">4:19 PM</time> &bull;
+                  Delivery: <data class="delivery-status" value="delivered">Delivered</data> &bull;
+                  Receipt: <data class="read-receipt" value="read">Read</data>
+                </small>
+              </p>
+            </article>
+          </li>
+
+          <!-- 7. Deleted Message Placeholder -->
+          <li>
+            <article
+              id="msg-005"
+              class="message-item message-received message-deleted"
+              data-message-id="msg-005"
+              data-sender-id="user-202"
+              data-message-type="deleted"
+              data-direction="received"
+              data-deleted="true"
+            >
+              <h5>Sarah Chen <small>(Received)</small></h5>
+              <p><em>This message was deleted.</em></p>
+              <p>
+                <small>
+                  Originally sent at <time datetime="2026-12-02T16:22">4:22 PM</time>
+                </small>
+              </p>
+            </article>
+          </li>
+        </ol>
+
+        <!-- Date Separator: Today -->
+        <h4 class="date-separator">
+          <time datetime="2026-12-03">Today &mdash; December 3, 2026</time>
+        </h4>
+
+        <ol class="messages-list">
+          <!-- 8. Reply-to-Message Structure -->
+          <li>
+            <article
+              id="msg-006"
+              class="message-item message-sent message-reply"
+              data-message-id="msg-006"
+              data-sender-id="user-101"
+              data-message-type="reply"
+              data-reply-to-id="msg-002"
+              data-direction="sent"
+              data-delivery-status="delivered"
+              data-read-status="read"
+            >
+              <h5>You &mdash; Alex Morgan <small>(Sent &bull; Reply)</small></h5>
+              <blockquote class="reply-quote" cite="#msg-002">
+                <p><strong>Replying to <a href="#msg-002">Sarah Chen</a>:</strong> &ldquo;Have you completed the semantic HTML5 structure for all ChatConnect pages?&rdquo;</p>
+              </blockquote>
+              <p>Just wrapping up the final QA pass on all 17 pages and 6 component templates now.</p>
+              <p>
+                <small>
+                  Sent at <time datetime="2026-12-03T09:15">9:15 AM</time> &bull;
+                  Delivery: <data class="delivery-status" value="delivered">Delivered</data> &bull;
+                  Receipt: <data class="read-receipt" value="read">Read</data>
+                </small>
+              </p>
+            </article>
+          </li>
+
+          <!-- 9. Forwarded Message Structure -->
+          <li>
+            <article
+              id="msg-007"
+              class="message-item message-received message-forwarded"
+              data-message-id="msg-007"
+              data-sender-id="user-202"
+              data-message-type="forwarded"
+              data-forwarded-from="user-203"
+              data-direction="received"
+            >
+              <h5>Sarah Chen <small>(Received &bull; Forwarded)</small></h5>
+              <p class="forwarded-label"><em>Forwarded from Marcus Johnson:</em></p>
+              <blockquote class="forwarded-quote">
+                <p>&ldquo;Reminder: Backend Node.js and Express.js API milestones begin next sprint after HTML5 sign-off.&rdquo;</p>
+              </blockquote>
+              <p>
+                <small>
+                  Sent at <time datetime="2026-12-03T09:32">9:32 AM</time>
+                </small>
+              </p>
+            </article>
+          </li>
+        </ol>
+
+        <hr>
+
+        <!-- 13. Unread Message Separator -->
+        <h4 id="unread-messages-separator" class="unread-separator">Unread Messages (2 new)</h4>
+
+        <ol class="messages-list">
+          <li>
+            <article
+              id="msg-008"
+              class="message-item message-received message-unread"
+              data-message-id="msg-008"
+              data-sender-id="user-202"
+              data-message-type="text"
+              data-direction="received"
+              data-read-status="unread"
+            >
+              <h5>Sarah Chen <small>(Received &bull; Unread)</small></h5>
+              <p>Also, please verify that every form uses proper HTML5 validation attributes.</p>
+              <p>
+                <small>
+                  Sent at <time datetime="2026-12-03T09:56">9:56 AM</time>
+                </small>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article
+              id="msg-009"
+              class="message-item message-received message-unread"
+              data-message-id="msg-009"
+              data-sender-id="user-202"
+              data-message-type="text"
+              data-direction="received"
+              data-read-status="unread"
+            >
+              <h5>Sarah Chen <small>(Received &bull; Unread)</small></h5>
+              <p>Can we review the Socket.io event schema before lunch?</p>
+              <p>
+                <small>
+                  Sent at <time datetime="2026-12-03T09:58">9:58 AM</time>
+                </small>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article
+              id="msg-010"
+              class="message-item message-sent"
+              data-message-id="msg-010"
+              data-sender-id="user-101"
+              data-message-type="text"
+              data-direction="sent"
+              data-delivery-status="sent"
+              data-read-status="unread"
+            >
+              <h5>You &mdash; Alex Morgan <small>(Sent)</small></h5>
+              <p>Sure thing! Let us meet at 12:15 PM right after I push the HTML5 commit.</p>
+              <p>
+                <small>
+                  Sent at <time datetime="2026-12-03T10:01">10:01 AM</time> &bull;
+                  Delivery: <data class="delivery-status" value="sent">Sent</data> &bull;
+                  Receipt: <data class="read-receipt" value="unread">Not yet read</data>
+                </small>
+              </p>
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <hr>
+
+      <!-- D. Message Composer -->
+      <section id="message-composer" class="message-composer" aria-labelledby="composer-heading">
+        <h3 id="composer-heading">Compose Message</h3>
+
+        <!-- Reply Preview Structure -->
+        <aside id="reply-preview" class="reply-preview" aria-labelledby="reply-preview-heading" data-reply-to="msg-009">
+          <h4 id="reply-preview-heading">Replying to Sarah Chen</h4>
+          <blockquote>
+            <p>&ldquo;Can we review the Socket.io event schema before lunch?&rdquo;</p>
+          </blockquote>
+          <p><button type="button" id="cancel-reply-btn" data-action="cancel-reply">Cancel Reply</button></p>
+        </aside>
+
+        <form
+          id="message-composer-form"
+          class="composer-form"
+          action="#"
+          method="post"
+          enctype="multipart/form-data"
+          data-api-endpoint="/api/conversations/conv-101/messages"
+          data-conversation-id="conv-101"
+        >
+          <p class="form-field">
+            <label for="chat-message-textarea">Message</label>
+            <textarea
+              id="chat-message-textarea"
+              name="messageBody"
+              placeholder="Write your message to Sarah Chen..."
+              minlength="1"
+              maxlength="2000"
+              aria-describedby="message-length-hint"
+              required
+            ></textarea>
+            <small id="message-length-hint">Maximum message length: 2,000 characters.</small>
+          </p>
+
+          <p class="form-field">
+            <label for="chat-attachment-input">Attachment File</label>
+            <input
+              type="file"
+              id="chat-attachment-input"
+              name="attachment"
+              accept="image/*,.pdf,.doc,.docx,.txt,.zip"
+            >
+          </p>
+
+          <p class="composer-actions">
+            <button type="button" id="attachment-placeholder-btn" class="btn-secondary" data-action="attach-file">
+              Attach File
+            </button>
+            <button type="button" id="emoji-placeholder-btn" class="btn-secondary" data-action="insert-emoji">
+              Insert Emoji
+            </button>
+            <button type="submit" id="send-message-btn" class="btn-primary">
+              Send Message
+            </button>
+          </p>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. <a href="dashboard.html">Return to Dashboard</a> | <a href="help.html">Help &amp; Support</a></p>
+  </footer>
+</body>
+</html>

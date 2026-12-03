@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reusable HTML5 template for the ChatConnect Message Item component.">
+  <title>Component Template: Message Item &mdash; ChatConnect</title>
+</head>
+<body id="component-message-item-preview" class="component-preview">
+  <!--
+    Component Template: MessageItem (Future React Component: src/components/MessageItem.jsx)
+    Future React Props Mapping:
+      - messageId: data-message-id
+      - senderId: data-sender-id
+      - direction: "sent" | "received" (data-direction)
+      - messageType: "text" | "reply" | "forwarded" | "deleted" | "system" (data-message-type)
+      - isEdited: data-edited
+      - deliveryStatus: "sent" | "delivered" (data-delivery-status)
+      - readReceipt: "unread" | "read" (data-read-status)
+      - replyTo: optional quoted message metadata
+  -->
+  <main id="component-doc-main">
+    <h1>Component Template: Individual Message Item</h1>
+    <p>
+      Standalone HTML5 reference template demonstrating received, sent, reply, and edited message item structures
+      for Phase 2 React component extraction.
+    </p>
+    <p><a href="../pages/chat.html">View in Direct Chat</a> | <a href="../pages/group-chat.html">View in Group Chat</a></p>
+
+    <hr>
+
+    <section aria-labelledby="message-template-preview-heading">
+      <h2 id="message-template-preview-heading">Component Markup Variants</h2>
+
+      <article
+        id="template-msg-received"
+        class="message-item message-received"
+        data-message-id="msg-002"
+        data-sender-id="user-202"
+        data-message-type="text"
+        data-direction="received"
+      >
+        <h3>Sarah Chen <small>(Received)</small></h3>
+        <p>Hi Alex! Have you completed the semantic HTML5 structure for all ChatConnect pages?</p>
+        <p>
+          <small>
+            Sent at <time datetime="2026-12-02T16:10">4:10 PM</time>
+          </small>
+        </p>
+      </article>
+
+      <article
+        id="template-msg-sent-reply"
+        class="message-item message-sent message-reply message-edited"
+        data-message-id="msg-006"
+        data-sender-id="user-101"
+        data-message-type="reply"
+        data-reply-to-id="msg-002"
+        data-direction="sent"
+        data-edited="true"
+        data-delivery-status="delivered"
+        data-read-status="read"
+      >
+        <h3>You &mdash; Alex Morgan <small>(Sent &bull; Reply)</small></h3>
+        <blockquote class="reply-quote" cite="#template-msg-received">
+          <p><strong>Replying to <a href="#template-msg-received">Sarah Chen</a>:</strong> &ldquo;Have you completed the semantic HTML5 structure?&rdquo;</p>
+        </blockquote>
+        <p>
+          Yes, every page and component template is structured semantically.
+          <span class="edited-indicator">(Edited)</span>
+        </p>
+        <p>
+          <small>
+            Sent at <time datetime="2026-12-03T09:15">9:15 AM</time> &bull;
+            Delivery: <data class="delivery-status" value="delivered">Delivered</data> &bull;
+            Receipt: <data class="read-receipt" value="read">Read</data>
+          </small>
+        </p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

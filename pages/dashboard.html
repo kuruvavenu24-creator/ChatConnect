@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChatConnect Dashboard showing conversation metrics, recent chats, activity updates, and suggested contacts.">
+  <title>Dashboard &mdash; ChatConnect</title>
+</head>
+<body id="dashboard-page" class="page-app page-dashboard">
+  <!-- Application Header -->
+  <header id="app-header" class="app-header" data-current-user-id="user-101">
+    <p class="brand-identity">
+      <a href="dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+
+    <form id="global-search-form" class="global-search-form" role="search" action="search.html" method="get">
+      <label for="global-search-input">Global Search</label>
+      <input
+        type="search"
+        id="global-search-input"
+        name="q"
+        placeholder="Search messages, contacts, or groups..."
+        maxlength="100"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+      <ul>
+        <li>
+          <a href="notifications.html" class="notification-link" data-unread-notifications="3">
+            Notifications (<data value="3">3 unread</data>)
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile avatar"
+          class="user-avatar"
+        >
+        <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+        <data value="online" class="status-indicator"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+      <nav aria-label="Account menu">
+        <ul>
+          <li><a href="profile.html">View Profile</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="login.html">Logout</a></li>
+        </ul>
+      </nav>
+    </section>
+  </header>
+
+  <hr>
+
+  <!-- Navigation Sidebar -->
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+    <nav aria-label="Main workspace navigation">
+      <ul class="sidebar-nav-list">
+        <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+        <li><a href="chat.html">All Chats</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="groups.html">Groups</a></li>
+        <li><a href="archived-chats.html">Archived Chats</a></li>
+        <li><a href="starred-messages.html">Starred Messages</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="help.html">Help and Support</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Main Dashboard Content -->
+  <main id="dashboard-main" class="dashboard-main">
+    <header id="dashboard-welcome" class="page-intro">
+      <h1>Welcome back, Alex Morgan</h1>
+      <p>Here is an overview of your active conversations, notifications, and team connections on ChatConnect.</p>
+    </header>
+
+    <!-- User Profile Summary -->
+    <section id="dashboard-profile-summary" class="profile-summary-card" aria-labelledby="profile-summary-heading" data-user-id="user-101">
+      <h2 id="profile-summary-heading">User Profile Summary</h2>
+      <figure>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile portrait"
+          class="profile-avatar"
+        >
+        <figcaption>Alex Morgan (@alexmorgan)</figcaption>
+      </figure>
+      <dl>
+        <dt>Email</dt>
+        <dd>alex.morgan@example.com</dd>
+        <dt>About</dt>
+        <dd>Full Stack Engineering Intern building scalable web applications.</dd>
+        <dt>Current Status</dt>
+        <dd><data value="online"><span aria-hidden="true">&#9679;</span> Online</data></dd>
+      </dl>
+      <p><a href="profile.html">Edit Profile</a> | <a href="settings.html">Privacy Preferences</a></p>
+    </section>
+
+    <hr>
+
+    <!-- Workspace Summary Statistics -->
+    <section id="dashboard-metrics" class="metrics-section" aria-labelledby="metrics-heading">
+      <h2 id="metrics-heading">Messaging Summary</h2>
+      <dl class="metrics-list">
+        <dt>Total Conversations</dt>
+        <dd><data value="14">14 conversations</data> (<a href="chat.html">View All Chats</a>)</dd>
+
+        <dt>Unread Messages</dt>
+        <dd><data value="5">5 unread messages</data> (<a href="chat.html#unread-messages-separator">Jump to Unread</a>)</dd>
+
+        <dt>Active Groups</dt>
+        <dd><data value="4">4 active groups</data> (<a href="groups.html">Manage Groups</a>)</dd>
+      </dl>
+    </section>
+
+    <hr>
+
+    <!-- Recent Conversations -->
+    <section id="recent-conversations" class="recent-conversations-section" aria-labelledby="recent-conversations-heading">
+      <h2 id="recent-conversations-heading">Recent Conversations</h2>
+      <ul class="conversation-list">
+        <li>
+          <article class="conversation-item" data-conversation-id="conv-101" data-user-id="user-202" data-unread-count="2">
+            <h3><a href="chat.html">Sarah Chen (@sarahchen)</a></h3>
+            <p>
+              Status: <data value="online"><span aria-hidden="true">&#9679;</span> Online</data> &bull;
+              Unread: <data value="2">2</data>
+            </p>
+            <p>Latest message: &ldquo;Can we review the Socket.io event schema before lunch?&rdquo;</p>
+            <p><small><time datetime="2026-12-03T09:58">Today, 9:58 AM</time></small></p>
+          </article>
+        </li>
+        <li>
+          <article class="conversation-item" data-conversation-id="conv-grp-301" data-group-id="grp-301" data-unread-count="3">
+            <h3><a href="group-chat.html">Frontend Engineering Team (Group)</a></h3>
+            <p>
+              Members: <data value="8">8 members</data> (<data value="5">5 online</data>) &bull;
+              Unread: <data value="3">3</data>
+            </p>
+            <p>Latest message from Marcus Johnson: &ldquo;HTML5 page templates are ready for architecture review.&rdquo;</p>
+            <p><small><time datetime="2026-12-03T09:30">Today, 9:30 AM</time></small></p>
+          </article>
+        </li>
+        <li>
+          <article class="conversation-item" data-conversation-id="conv-103" data-user-id="user-204" data-unread-count="0">
+            <h3><a href="chat.html">Priya Patel (@priyapatel)</a></h3>
+            <p>
+              Status: <data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data> &bull;
+              Unread: <data value="0">0</data>
+            </p>
+            <p>Latest message: &ldquo;Thanks! I have uploaded the MongoDB schema notes.&rdquo;</p>
+            <p><small><time datetime="2026-12-02T18:45">Yesterday, 6:45 PM</time></small></p>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <!-- Recent Activity -->
+    <section id="recent-activity" class="recent-activity-section" aria-labelledby="recent-activity-heading">
+      <h2 id="recent-activity-heading">Recent Activity</h2>
+      <ol class="activity-feed">
+        <li data-activity-id="act-01">
+          <p>
+            <strong>Sarah Chen</strong> sent you 2 new messages in <a href="chat.html">Direct Chat</a>.
+            <time datetime="2026-12-03T09:58">Today, 9:58 AM</time>
+          </p>
+        </li>
+        <li data-activity-id="act-02">
+          <p>
+            <strong>Elena Rostova</strong> sent a contact request.
+            <a href="notifications.html">Review in Notifications</a> &mdash;
+            <time datetime="2026-12-03T09:15">Today, 9:15 AM</time>
+          </p>
+        </li>
+        <li data-activity-id="act-03">
+          <p>
+            You starred a message from <strong>David Kim</strong> in <a href="starred-messages.html">Starred Messages</a>.
+            <time datetime="2026-12-02T17:10">Yesterday, 5:10 PM</time>
+          </p>
+        </li>
+        <li data-activity-id="act-04">
+          <p>
+            You archived the conversation <strong>Sprint 1 Planning</strong>.
+            <a href="archived-chats.html">View Archived Chats</a> &mdash;
+            <time datetime="2026-12-01T14:20">Dec 1, 2026, 2:20 PM</time>
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <!-- Suggested Contacts -->
+    <section id="suggested-contacts" class="suggested-contacts-section" aria-labelledby="suggested-contacts-heading">
+      <h2 id="suggested-contacts-heading">Suggested Contacts</h2>
+      <ul class="contact-suggestions-list">
+        <li>
+          <article class="contact-card" data-user-id="user-205" data-status="online">
+            <h3>David Kim (@davidkim)</h3>
+            <p>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                alt="David Kim avatar"
+                class="contact-avatar"
+              >
+              Status: <data value="online"><span aria-hidden="true">&#9679;</span> Online</data> &bull;
+              Backend API Developer
+            </p>
+            <p><a href="chat.html">Start Chat</a> | <a href="contacts.html">View Contacts</a></p>
+          </article>
+        </li>
+        <li>
+          <article class="contact-card" data-user-id="user-206" data-status="offline">
+            <h3>Elena Rostova (@elenarostova)</h3>
+            <p>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                alt="Elena Rostova avatar"
+                class="contact-avatar"
+              >
+              Status: <data value="offline"><span aria-hidden="true">&#9675;</span> Offline</data> &bull;
+              Product Designer
+            </p>
+            <p><a href="contacts.html">Manage Contact Request</a></p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. <a href="help.html">Help &amp; Support</a></p>
+  </footer>
+</body>
+</html>

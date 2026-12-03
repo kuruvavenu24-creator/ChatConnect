@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View and manage your ChatConnect unread alerts, direct message notifications, group notifications, and contact requests.">
+  <title>Notifications &mdash; ChatConnect</title>
+</head>
+<body id="notifications-page" class="page-app page-notifications">
+  <!-- Application Header -->
+  <header id="app-header" class="app-header" data-current-user-id="user-101">
+    <p class="brand-identity">
+      <a href="dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+
+    <form id="global-search-form" class="global-search-form" role="search" action="search.html" method="get">
+      <label for="global-search-input">Global Search</label>
+      <input
+        type="search"
+        id="global-search-input"
+        name="q"
+        placeholder="Search messages, contacts, or groups..."
+        maxlength="100"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+      <ul>
+        <li><a href="notifications.html" aria-current="page">Notifications (<data value="3">3 unread</data>)</a></li>
+      </ul>
+    </nav>
+
+    <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile avatar"
+          class="user-avatar"
+        >
+        <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+      <nav aria-label="Account menu">
+        <ul>
+          <li><a href="profile.html">View Profile</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="login.html">Logout</a></li>
+        </ul>
+      </nav>
+    </section>
+  </header>
+
+  <hr>
+
+  <!-- Navigation Sidebar -->
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+    <nav aria-label="Main workspace navigation">
+      <ul class="sidebar-nav-list">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">All Chats</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="groups.html">Groups</a></li>
+        <li><a href="archived-chats.html">Archived Chats</a></li>
+        <li><a href="starred-messages.html">Starred Messages</a></li>
+        <li><a href="notifications.html" aria-current="page">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="help.html">Help and Support</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Main Notifications Content -->
+  <main id="notifications-main" class="notifications-main">
+    <header class="page-intro">
+      <h1>Notifications</h1>
+      <p>Review unread updates, incoming direct messages, group alerts, and contact requests.</p>
+
+      <form id="mark-all-read-form" action="#" method="post" data-api-endpoint="/api/notifications/mark-all-read">
+        <p>
+          <button type="submit">Mark All Notifications as Read</button>
+          <a href="settings.html#notification-preferences">Manage Notification Preferences</a>
+        </p>
+      </form>
+
+      <nav aria-label="Notification categories">
+        <ul>
+          <li><a href="#all-notifications-section">All Notifications (5)</a></li>
+          <li><a href="#unread-notifications-section">Unread Notifications (3)</a></li>
+          <li><a href="#message-notifications-section">Message Notifications (2)</a></li>
+          <li><a href="#group-notifications-section">Group Notifications (2)</a></li>
+          <li><a href="#contact-requests-section">Contact Requests (1)</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <hr>
+
+    <!-- All Notifications Overview -->
+    <section id="all-notifications-section" aria-labelledby="all-notifications-heading">
+      <h2 id="all-notifications-heading">All Notifications (5)</h2>
+
+      <!-- Unread Notifications -->
+      <section id="unread-notifications-section" aria-labelledby="unread-notifications-heading">
+        <h3 id="unread-notifications-heading">Unread Notifications (3)</h3>
+        <ul class="notification-list">
+          <li>
+            <article class="notification-item notification-unread" data-notification-id="notif-01" data-type="message" data-read="false">
+              <h4>New Direct Message from Sarah Chen</h4>
+              <p>Sarah Chen sent: &ldquo;Can we review the Socket.io event schema before lunch?&rdquo;</p>
+              <p>
+                <small>
+                  <time datetime="2026-12-03T09:58">Today, 9:58 AM</time> &bull;
+                  Status: <data value="unread">Unread</data>
+                </small>
+              </p>
+              <p>
+                <a href="chat.html#msg-009">Open Conversation</a> |
+                <button type="button" data-action="mark-as-read" data-notification-id="notif-01">Mark as Read</button>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article class="notification-item notification-unread" data-notification-id="notif-02" data-type="group" data-read="false">
+              <h4>Mention in Frontend Engineering Team</h4>
+              <p>Marcus Johnson forwarded API documentation notes to the group.</p>
+              <p>
+                <small>
+                  <time datetime="2026-12-03T09:18">Today, 9:18 AM</time> &bull;
+                  Status: <data value="unread">Unread</data>
+                </small>
+              </p>
+              <p>
+                <a href="group-chat.html#grp-msg-003">Open Group Chat</a> |
+                <button type="button" data-action="mark-as-read" data-notification-id="notif-02">Mark as Read</button>
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article class="notification-item notification-unread" data-notification-id="notif-03" data-type="contact-request" data-read="false">
+              <h4>Incoming Contact Request from Jordan Lee</h4>
+              <p>Jordan Lee (@jordanlee) wants to connect with you on ChatConnect.</p>
+              <p>
+                <small>
+                  <time datetime="2026-12-03T09:00">Today, 9:00 AM</time> &bull;
+                  Status: <data value="unread">Unread</data>
+                </small>
+              </p>
+              <p>
+                <a href="contacts.html">View in Contacts</a> |
+                <button type="button" data-action="mark-as-read" data-notification-id="notif-03">Mark as Read</button>
+              </p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Message Notifications -->
+      <section id="message-notifications-section" aria-labelledby="message-notifications-heading">
+        <h3 id="message-notifications-heading">Message Notifications</h3>
+        <ul class="notification-list">
+          <li>
+            <article class="notification-item" data-notification-id="notif-01-ref" data-type="message" data-read="false">
+              <h4>Direct Message &mdash; Sarah Chen</h4>
+              <p>2 unread messages waiting in your direct conversation.</p>
+              <p><small><time datetime="2026-12-03T09:58">Today, 9:58 AM</time></small></p>
+              <p><a href="chat.html">Open Chat</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="notification-item" data-notification-id="notif-04" data-type="message" data-read="true">
+              <h4>Direct Message &mdash; David Kim</h4>
+              <p>David Kim sent: &ldquo;JWT middleware draft is ready for testing.&rdquo;</p>
+              <p>
+                <small>
+                  <time datetime="2026-12-02T15:20">Yesterday, 3:20 PM</time> &bull;
+                  Status: <data value="read">Read</data>
+                </small>
+              </p>
+              <p><a href="chat.html">Open Chat</a></p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Group Notifications -->
+      <section id="group-notifications-section" aria-labelledby="group-notifications-heading">
+        <h3 id="group-notifications-heading">Group Notifications</h3>
+        <ul class="notification-list">
+          <li>
+            <article class="notification-item" data-notification-id="notif-02-ref" data-type="group" data-read="false">
+              <h4>Frontend Engineering Team</h4>
+              <p>3 new group messages since your last visit.</p>
+              <p><small><time datetime="2026-12-03T09:30">Today, 9:30 AM</time></small></p>
+              <p><a href="group-chat.html">Open Group Chat</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="notification-item" data-notification-id="notif-05" data-type="group" data-read="true">
+              <h4>Backend Architecture</h4>
+              <p>David Kim added you as a member of Backend Architecture.</p>
+              <p>
+                <small>
+                  <time datetime="2026-12-01T16:00">Dec 1, 2026, 4:00 PM</time> &bull;
+                  Status: <data value="read">Read</data>
+                </small>
+              </p>
+              <p><a href="group-chat.html">Open Group Chat</a></p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Contact Requests -->
+      <section id="contact-requests-section" aria-labelledby="contact-requests-heading">
+        <h3 id="contact-requests-heading">Contact Requests</h3>
+        <ul class="notification-list">
+          <li>
+            <article class="notification-item" data-notification-id="notif-03-req" data-type="contact-request" data-user-id="user-207">
+              <h4>Jordan Lee (@jordanlee)</h4>
+              <p>&ldquo;Hi Alex! Adding you so we can coordinate on the Socket.io integration.&rdquo;</p>
+              <p><small>Received <time datetime="2026-12-03T09:00">Today, 9:00 AM</time></small></p>
+              <p>
+                <button type="button" data-action="accept-contact" data-user-id="user-207">Accept Request</button>
+                <button type="button" data-action="decline-contact" data-user-id="user-207">Decline</button>
+              </p>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. <a href="settings.html#notification-preferences">Notification Preferences</a> | <a href="dashboard.html">Dashboard</a></p>
+  </footer>
+</body>
+</html>

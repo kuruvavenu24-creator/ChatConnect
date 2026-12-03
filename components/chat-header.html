@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reusable HTML5 template for the ChatConnect Active Chat Header component.">
+  <title>Component Template: Chat Header &mdash; ChatConnect</title>
+</head>
+<body id="component-chat-header-preview" class="component-preview">
+  <!--
+    Component Template: ChatHeader (Future React Component: src/components/ChatHeader.jsx)
+    Future React Props Mapping:
+      - conversationId: data-conversation-id
+      - participant: { id (data-user-id), fullName, username, avatarUrl, isOnline, lastSeen }
+      - onVoiceCall / onVideoCall: action button handlers
+      - onInChatSearch: search form query
+  -->
+  <main id="component-doc-main">
+    <h1>Component Template: Chat Header</h1>
+    <p>
+      Standalone HTML5 reference template for the <strong>ChatHeader</strong> component used at the top
+      of direct and group chat threads.
+    </p>
+    <p><a href="../pages/chat.html">View in Direct Chat</a> | <a href="../pages/group-chat.html">View in Group Chat</a></p>
+
+    <hr>
+
+    <section aria-labelledby="chat-header-template-preview-heading">
+      <h2 id="chat-header-template-preview-heading">Component Markup</h2>
+
+      <header id="active-chat-header" class="chat-header" data-conversation-id="conv-101" data-user-id="user-202">
+        <p class="chat-partner-identity">
+          <img
+            src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+            alt="Sarah Chen profile avatar"
+            class="chat-partner-avatar"
+          >
+        </p>
+        <h3>Sarah Chen</h3>
+        <p class="chat-partner-username">@sarahchen</p>
+        <p class="chat-partner-status">
+          Status: <data value="online"><span aria-hidden="true">&#9679;</span> Online</data> &bull;
+          <span class="last-seen-placeholder">Last seen: Active now (<time datetime="2026-12-03T10:02">10:02 AM</time>)</span>
+        </p>
+
+        <nav class="chat-header-controls" aria-label="Conversation call actions">
+          <ul>
+            <li><button type="button" class="btn-call" data-action="voice-call" data-target-user="user-202">Voice Call</button></li>
+            <li><button type="button" class="btn-call" data-action="video-call" data-target-user="user-202">Video Call</button></li>
+          </ul>
+        </nav>
+
+        <form class="in-chat-search-form" role="search" action="../pages/search.html" method="get">
+          <label for="template-in-chat-search">Search Within Conversation</label>
+          <input
+            type="search"
+            id="template-in-chat-search"
+            name="inChatQuery"
+            placeholder="Find messages in this chat..."
+            maxlength="100"
+          >
+          <button type="submit">Find</button>
+        </form>
+
+        <details class="more-options-menu">
+          <summary>More Conversation Options</summary>
+          <ul>
+            <li><a href="../pages/contacts.html">View Contact Details</a></li>
+            <li><a href="../pages/starred-messages.html">View Starred Messages</a></li>
+            <li><a href="../pages/archived-chats.html">Archive Conversation</a></li>
+          </ul>
+        </details>
+      </header>
+    </section>
+  </main>
+</body>
+</html>

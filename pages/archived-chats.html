@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review and restore archived direct and group conversations in ChatConnect.">
+  <title>Archived Chats &mdash; ChatConnect</title>
+</head>
+<body id="archived-chats-page" class="page-app page-archived-chats">
+  <!-- Application Header -->
+  <header id="app-header" class="app-header" data-current-user-id="user-101">
+    <p class="brand-identity">
+      <a href="dashboard.html" class="brand-link" aria-label="ChatConnect Dashboard">
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2736%27%20viewBox%3D%270%200%2036%2036%27%3E%3Crect%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%231d4ed8%27/%3E%3Cpath%20d%3D%27M9%2011h18v12H15l-6%204V11z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"
+          alt="ChatConnect logo"
+          class="brand-logo"
+        >
+        <strong>ChatConnect</strong>
+      </a>
+    </p>
+
+    <form id="global-search-form" class="global-search-form" role="search" action="search.html" method="get">
+      <label for="global-search-input">Global Search</label>
+      <input
+        type="search"
+        id="global-search-input"
+        name="q"
+        placeholder="Search messages, contacts, or groups..."
+        maxlength="100"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <nav id="header-utility-nav" class="header-utility-nav" aria-label="Notifications and account menu">
+      <ul>
+        <li><a href="notifications.html">Notifications (<data value="3">3 unread</data>)</a></li>
+      </ul>
+    </nav>
+
+    <section id="header-user-profile" class="header-user-profile" aria-label="Current user profile" data-user-id="user-101">
+      <p>
+        <img
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+          alt="Alex Morgan profile avatar"
+          class="user-avatar"
+        >
+        <strong>Alex Morgan</strong> (<span>@alexmorgan</span>) &mdash;
+        <data value="online"><span aria-hidden="true">&#9679;</span> Online</data>
+      </p>
+      <nav aria-label="Account menu">
+        <ul>
+          <li><a href="profile.html">View Profile</a></li>
+          <li><a href="settings.html">Account Settings</a></li>
+          <li><a href="login.html">Logout</a></li>
+        </ul>
+      </nav>
+    </section>
+  </header>
+
+  <hr>
+
+  <!-- Navigation Sidebar -->
+  <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+    <nav aria-label="Main workspace navigation">
+      <ul class="sidebar-nav-list">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="chat.html">All Chats</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="groups.html">Groups</a></li>
+        <li><a href="archived-chats.html" aria-current="page">Archived Chats</a></li>
+        <li><a href="starred-messages.html">Starred Messages</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="help.html">Help and Support</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <hr>
+
+  <!-- Main Archived Chats Content -->
+  <main id="archived-chats-main" class="archived-chats-main">
+    <h1>Archived Chats</h1>
+    <p>Conversations you have archived for reference. You can restore a conversation to your main list or open it directly.</p>
+
+    <section id="archived-conversations-section" aria-labelledby="archived-list-heading">
+      <h2 id="archived-list-heading">Archived Conversation List (3)</h2>
+      <ul class="archived-conversation-list">
+        <li>
+          <article class="archived-conversation-item" data-conversation-id="conv-arch-01" data-conversation-type="group">
+            <h3>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%23dcfce7%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%276%27%20fill%3D%27%23166534%27/%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%2720%27%20r%3D%275%27%20fill%3D%27%2315803d%27/%3E%3Cpath%20d%3D%27M8%2039c0-5.5%204.5-9.5%2010-9.5s10%204%2010%209.5M25%2039c0-4.5%203.2-8%207.5-8S40%2034.5%2040%2039%27%20fill%3D%27%23166534%27/%3E%3C/svg%3E"
+                alt="Sprint 1 Planning group icon"
+                class="conversation-avatar"
+              >
+              Sprint 1 Planning (Group)
+            </h3>
+            <p class="last-message-preview">
+              Last message preview: &ldquo;All Phase 0 onboarding tickets have been marked complete.&rdquo;
+            </p>
+            <p>
+              <small>
+                Archived on: <time datetime="2026-12-01T14:20">December 1, 2026, 2:20 PM</time>
+              </small>
+            </p>
+            <p class="archived-actions">
+              <button type="button" data-action="restore-conversation" data-conversation-id="conv-arch-01">Restore Conversation</button> |
+              <a href="group-chat.html">Open Conversation</a>
+            </p>
+          </article>
+        </li>
+
+        <li>
+          <article class="archived-conversation-item" data-conversation-id="conv-arch-02" data-conversation-type="direct" data-user-id="user-208">
+            <h3>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2724%27%20fill%3D%27%23dbeafe%27/%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2718%27%20r%3D%278%27%20fill%3D%27%231e40af%27/%3E%3Cpath%20d%3D%27M10%2041c0-7.7%206.3-13%2014-13s14%205.3%2014%2013%27%20fill%3D%27%231e40af%27/%3E%3C/svg%3E"
+                alt="Noah Alvarez avatar"
+                class="conversation-avatar"
+              >
+              Noah Alvarez (@noahalvarez)
+            </h3>
+            <p class="last-message-preview">
+              Last message preview: &ldquo;Thanks for sending over the repository setup guide!&rdquo;
+            </p>
+            <p>
+              <small>
+                Archived on: <time datetime="2026-11-28T17:05">November 28, 2026, 5:05 PM</time>
+              </small>
+            </p>
+            <p class="archived-actions">
+              <button type="button" data-action="restore-conversation" data-conversation-id="conv-arch-02">Restore Conversation</button> |
+              <a href="chat.html">Open Conversation</a>
+            </p>
+          </article>
+        </li>
+
+        <li>
+          <article class="archived-conversation-item" data-conversation-id="conv-arch-03" data-conversation-type="group">
+            <h3>
+              <img
+                src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2712%27%20fill%3D%27%23dcfce7%27/%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2719%27%20r%3D%276%27%20fill%3D%27%23166534%27/%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%2720%27%20r%3D%275%27%20fill%3D%27%2315803d%27/%3E%3Cpath%20d%3D%27M8%2039c0-5.5%204.5-9.5%2010-9.5s10%204%2010%209.5M25%2039c0-4.5%203.2-8%207.5-8S40%2034.5%2040%2039%27%20fill%3D%27%23166534%27/%3E%3C/svg%3E"
+                alt="October Hackathon group icon"
+                class="conversation-avatar"
+              >
+              October Hackathon Prep (Group)
+            </h3>
+            <p class="last-message-preview">
+              Last message preview: &ldquo;Final demo slides and presentation notes exported.&rdquo;
+            </p>
+            <p>
+              <small>
+                Archived on: <time datetime="2026-11-15T12:00">November 15, 2026, 12:00 PM</time>
+              </small>
+            </p>
+            <p class="archived-actions">
+              <button type="button" data-action="restore-conversation" data-conversation-id="conv-arch-03">Restore Conversation</button> |
+              <a href="group-chat.html">Open Conversation</a>
+            </p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="site-footer">
+    <p>&copy; <time datetime="2026">2026</time> ChatConnect. <a href="chat.html">Back to All Chats</a> | <a href="dashboard.html">Dashboard</a></p>
+  </footer>
+</body>
+</html>
