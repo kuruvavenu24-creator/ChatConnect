@@ -1,0 +1,179 @@
+/* ==========================================================================
+   ChatConnect — Responsive Page & Application Shells
+   Breakpoints:
+     - Desktop: >= 1280px
+     - Laptop:  1024px – 1279px
+     - Tablet:  768px – 1023px
+     - Mobile:  <= 767px
+   ========================================================================== */
+
+/* Shared Authenticated App Shell (Desktop & Laptop Default) */
+body.page-app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  min-height: 100vh;
+}
+
+body.page-app > .app-header {
+  grid-area: header;
+}
+
+body.page-app > .app-sidebar {
+  grid-area: sidebar;
+}
+
+body.page-app > main {
+  grid-area: main;
+  min-width: 0;
+  padding: var(--space-6);
+}
+
+body.page-app > .site-footer {
+  grid-area: footer;
+}
+
+/* Group Chat 3-Column App Shell */
+body.page-group-chat {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--group-info-width);
+  grid-template-areas:
+    "header header header"
+    "sidebar main info"
+    "footer footer footer";
+}
+
+body.page-group-chat > #group-info-section {
+  grid-area: info;
+  min-width: 0;
+}
+
+/* Landing Page Shell */
+body.page-landing {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100vh;
+}
+
+body.page-landing > .site-header,
+body.page-landing > .landing-main,
+body.page-landing > .site-footer {
+  width: min(var(--max-landing-width), calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+body.page-landing > .landing-main {
+  padding-block: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Authentication & 404 Error Shells */
+body.page-auth,
+body.page-error {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100vh;
+}
+
+body.page-auth > .auth-main,
+body.page-error > .error-main {
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+/* Standalone Component Template Preview Shell */
+body.component-preview {
+  padding: var(--space-8) var(--space-4);
+}
+
+body.component-preview > #component-doc-main {
+  width: min(64rem, 100%);
+  margin-inline: auto;
+  padding: var(--space-6);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+body.component-preview > #component-doc-main > section {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Laptop Refinement (1024px – 1279px) */
+@media (max-width: 1279px) {
+  :root {
+    --sidebar-width: 14rem;
+    --conversation-sidebar-width: 17.75rem;
+    --group-info-width: 16.5rem;
+  }
+
+  body.page-app > main {
+    padding: var(--space-5);
+  }
+}
+
+/* Tablet Layout (768px – 1023px) */
+@media (max-width: 1023px) {
+  body.page-app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+
+  body.page-group-chat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "info"
+      "footer";
+  }
+
+  body.page-app > main {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+/* Mobile Layout (<= 767px) */
+@media (max-width: 767px) {
+  body.page-app > main {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  body.page-landing > .site-header,
+  body.page-landing > .landing-main,
+  body.page-landing > .site-footer {
+    width: calc(100% - 1.25rem);
+  }
+
+  body.page-landing > .landing-main {
+    padding-block: var(--space-5);
+    gap: var(--space-5);
+  }
+
+  body.component-preview {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  body.component-preview > #component-doc-main {
+    padding: var(--space-4);
+  }
+}
