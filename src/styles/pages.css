@@ -1,0 +1,570 @@
+/* ==========================================================================
+   ChatConnect — Page-Specific Layouts & Grids
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Landing Page (index.html)
+   -------------------------------------------------------------------------- */
+.page-landing .site-header {
+  position: sticky;
+  top: var(--space-3);
+  z-index: 40;
+  margin-top: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.page-landing .primary-nav {
+  width: 100%;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--glass-border-subtle);
+}
+
+.page-landing .primary-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.page-landing .primary-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid transparent;
+}
+
+.page-landing .primary-nav a:hover {
+  color: var(--color-text-primary);
+  border-color: var(--glass-border);
+  background: var(--glass-bg-teal);
+  text-decoration: none;
+}
+
+.hero-section {
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(135deg, rgba(22, 78, 99, 0.52), rgba(15, 23, 42, 0.86)),
+    var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glow-cyan-md), var(--shadow-lg);
+}
+
+.hero-section h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  background: linear-gradient(135deg, #FFFFFF 20%, var(--color-accent-cyan-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+  max-width: 58ch;
+}
+
+.product-description {
+  color: var(--color-text-muted);
+  max-width: 66ch;
+}
+
+.hero-actions ul,
+.auth-cta-section nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.capabilities-section,
+.feature-highlight,
+.features-overview,
+.auth-cta-section {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+}
+
+.capabilities-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.feature-directory {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid var(--glass-border-subtle);
+}
+
+.auth-cta-section nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-teal);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.auth-cta-section nav a:hover {
+  background: rgba(6, 182, 212, 0.30);
+  box-shadow: var(--glow-cyan-sm);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Page Intro & Filter Pill Bars (Shared across App Pages)
+   -------------------------------------------------------------------------- */
+.page-intro {
+  margin-bottom: var(--space-5);
+}
+
+.page-intro > p {
+  color: var(--color-text-muted);
+}
+
+.contacts-filter-nav ul,
+.conversation-actions-nav ul,
+nav[aria-label="Settings sections"] ul,
+nav[aria-label="Notification categories"] ul,
+nav[aria-label="Search result categories"] ul,
+nav[aria-label="Help sections"] ul,
+nav[aria-label="Recovery navigation"] ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.contacts-filter-nav a,
+.conversation-actions-nav a,
+nav[aria-label="Settings sections"] a,
+nav[aria-label="Notification categories"] a,
+nav[aria-label="Search result categories"] a,
+nav[aria-label="Help sections"] a,
+nav[aria-label="Recovery navigation"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.64);
+  border: 1px solid var(--glass-border);
+  color: var(--color-text-primary);
+}
+
+.contacts-filter-nav a:hover,
+.conversation-actions-nav a:hover,
+nav[aria-label="Settings sections"] a:hover,
+nav[aria-label="Notification categories"] a:hover,
+nav[aria-label="Search result categories"] a:hover,
+nav[aria-label="Help sections"] a:hover,
+nav[aria-label="Recovery navigation"] a:hover {
+  background: var(--glass-bg-teal);
+  border-color: var(--color-accent-cyan);
+  box-shadow: var(--glow-cyan-sm);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Dashboard Page (pages/dashboard.html)
+   -------------------------------------------------------------------------- */
+.dashboard-main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.dashboard-main > .page-intro,
+.dashboard-main > .recent-conversations-section,
+.dashboard-main > .recent-activity-section,
+.dashboard-main > .suggested-contacts-section {
+  grid-column: 1 / -1;
+}
+
+.metrics-list {
+  gap: var(--space-3);
+}
+
+.metrics-list dd {
+  font-weight: 600;
+  color: var(--color-accent-cyan-bright);
+}
+
+.recent-conversations-section .conversation-list,
+.suggested-contacts-section .contact-suggestions-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: var(--space-4);
+}
+
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.activity-feed li {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.50);
+  border: 1px solid var(--glass-border-subtle);
+  font-size: var(--text-sm);
+}
+
+/* --------------------------------------------------------------------------
+   4. Direct Chat Interface (pages/chat.html)
+   -------------------------------------------------------------------------- */
+.chat-workspace {
+  display: grid;
+  grid-template-columns: var(--conversation-sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-4) var(--space-5);
+  align-items: start;
+}
+
+.chat-workspace > h1 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.conversation-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+  max-height: calc(100vh - 9.5rem);
+  overflow-y: auto;
+}
+
+.conversation-search-form {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.conversation-search-form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.conversation-search-form input[type="search"] {
+  min-height: 2.35rem;
+}
+
+.conversation-search-form button {
+  min-height: 2.35rem;
+  flex-shrink: 0;
+}
+
+.conversation-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.conversation-group h3 {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.active-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+}
+
+.active-conversation > .message-history {
+  max-height: 36rem;
+  overflow-y: auto;
+}
+
+/* --------------------------------------------------------------------------
+   5. Group Chat Workspace (pages/group-chat.html)
+   -------------------------------------------------------------------------- */
+.group-chat-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.group-info-panel {
+  margin: var(--space-6) var(--space-6) var(--space-6) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-self: start;
+}
+
+.group-info-panel dl {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+
+.group-info-panel dt {
+  margin-top: var(--space-2);
+}
+
+.group-info-panel dt:first-child {
+  margin-top: 0;
+}
+
+.group-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.group-members-list li {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.54);
+  border: 1px solid var(--glass-border-subtle);
+  font-size: var(--text-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.group-info-panel nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   6. Contacts, Groups, Notifications, Search, Archive, Starred, Profile, Settings, Help
+   -------------------------------------------------------------------------- */
+.contacts-main,
+.groups-main,
+.profile-main,
+.settings-main,
+.notifications-main,
+.search-main,
+.archived-chats-main,
+.starred-messages-main,
+.help-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.contact-list,
+.groups-list,
+.archived-conversation-list,
+.starred-messages-list,
+.search-results-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-4);
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.contacts-directory,
+.search-results-section,
+#all-notifications-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.active-sessions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.active-sessions-list li {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.56);
+  border: 1px solid var(--glass-border-subtle);
+}
+
+/* Help Center FAQ Accordions */
+.help-section details {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.54);
+  border: 1px solid var(--glass-border-subtle);
+  transition: border-color var(--transition-fast);
+}
+
+.help-section details[open] {
+  border-color: var(--glass-border-strong);
+  background: rgba(22, 78, 99, 0.25);
+}
+
+.help-section summary {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.help-section details p {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+/* Error 404 Card */
+#not-found-section {
+  max-width: 38rem;
+  text-align: center;
+}
+
+#not-found-section nav ul {
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Page Rules (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .dashboard-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .chat-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conversation-sidebar {
+    max-height: 28rem;
+  }
+
+  .group-info-panel {
+    margin: 0 var(--space-4) var(--space-5);
+  }
+}
+
+@media (max-width: 767px) {
+  .page-landing .site-header {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .capabilities-section,
+  .feature-highlight,
+  .features-overview,
+  .auth-cta-section,
+  .profile-summary-card,
+  .metrics-section,
+  .recent-conversations-section,
+  .recent-activity-section,
+  .suggested-contacts-section,
+  .contacts-directory,
+  .add-contact-section,
+  .create-group-section,
+  .existing-groups-section,
+  .profile-overview,
+  .edit-profile-section,
+  .settings-section,
+  .search-results-section,
+  .help-section,
+  #search-contacts-section,
+  #search-query-section,
+  #all-notifications-section,
+  #archived-conversations-section,
+  #starred-messages-section,
+  #not-found-section {
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .conversation-sidebar,
+  .active-conversation {
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+  }
+
+  .active-conversation > .message-history {
+    max-height: none;
+  }
+
+  .group-info-panel {
+    margin: 0 var(--space-3) var(--space-4);
+    padding: var(--space-4);
+  }
+
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  dt {
+    margin-top: var(--space-2);
+  }
+}
