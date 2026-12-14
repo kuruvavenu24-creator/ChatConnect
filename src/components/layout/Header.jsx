@@ -1,6 +1,6 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Bell, LogOut, Menu, Search, Settings, User, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Bell, LogOut, Menu, Search, Settings, ShieldAlert, User, X } from 'lucide-react';
 import logoSvg from '../../assets/logo.svg';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationsContext';
@@ -8,15 +8,30 @@ import { Avatar } from '../common/Avatar';
 import { StatusBadge } from '../common/StatusBadge';
 
 export function Header({ onToggleSidebar, isSidebarOpen = false, globalSearchRef = null }) {
-  const { user, logout } = useAuth();
+  const { user, emailVerified, updateProfile, logout } = useAuth();
   const { unreadCount } = useNotifications();
-  const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (location.pathname === '/search') {
+      setSearchQuery(params.get('q') || '');
+    }
+  }, [location.pathname, location.search]);
 
   const handleGlobalSearch = (event) => {
     event.preventDefault();
     const clean = searchQuery.trim();
     navigate(clean ? `/search?q=${encodeURIComponent(clean)}` : '/search');
+  };
+
+  const cycleStatus = () => {
+    const order = ['online', 'away', 'busy', 'offline'];
+    const current = user?.status || 'online';
+    const next = order[(order.indexOf(current) + 1) % order.length];
+    updateProfile({ status: next });
   };
 
   return (
@@ -61,6 +76,13 @@ export function Header({ onToggleSidebar, isSidebarOpen = false, globalSearchRef
 
       <nav className="header-utility-nav" aria-label="Utility navigation">
         <ul>
+          {!emailVerified && (
+            <li>
+              <Link to="/verify-email" className="ui-badge ui-badge-warning">
+                <ShieldAlert size={13} aria-hidden="true" /> Verify Demo Email
+              </Link>
+            </li>
+          )}
           <li>
             <NavLink
               to="/notifications"
@@ -68,7 +90,7 @@ export function Header({ onToggleSidebar, isSidebarOpen = false, globalSearchRef
               data-unread-notifications={unreadCount}
             >
               <Bell size={15} aria-hidden="true" />
-              <span>Notifications</span>
+              <span className="hide-on-compact">Notifications</span>
               {unreadCount > 0 && <span className="unread-badge">{unreadCount}</span>}
             </NavLink>
           </li>
@@ -83,11 +105,16 @@ export function Header({ onToggleSidebar, isSidebarOpen = false, globalSearchRef
             size="sm"
             status={user?.status || 'online'}
           />
-          <strong>{user?.fullName || 'Aarav Sharma'}</strong>{' '}
+          <strong>{user?.fullName || 'Alex Morgan'}</strong>
           <StatusBadge status={user?.status || 'online'} showLabel={false} />
         </p>
         <nav aria-label="Account menu">
           <ul>
+            <li>
+              <button type="button" className="header-menu-logout" style={{ color: 'var(--cyan-hi)' }} onClick={cycleStatus}>
+                Switch Status ({user?.status || 'online'})
+              </button>
+            </li>
             <li>
               <Link to="/profile">
                 <User size={14} aria-hidden="true" /> Profile

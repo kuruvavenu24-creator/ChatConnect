@@ -7,7 +7,7 @@ import { isValidEmail } from '../../utils/validators';
 
 export function ForgotPasswordPage() {
   const { demoUsers } = useAuth();
-  const [email, setEmail] = useState('aarav@chatconnect.demo');
+  const [email, setEmail] = useState('alex.morgan@example.com');
   const [error, setError] = useState('');
   const [submittedEmail, setSubmittedEmail] = useState('');
 
@@ -22,7 +22,7 @@ export function ForgotPasswordPage() {
       (u) => u.email.toLowerCase() === email.trim().toLowerCase()
     );
     if (!exists) {
-      setError('No local demo account matched that email. Try aarav@chatconnect.demo.');
+      setError('No local demo account matched that email. Try alex.morgan@example.com.');
       return;
     }
     setSubmittedEmail(email.trim().toLowerCase());
@@ -68,7 +68,7 @@ export function ForgotPasswordPage() {
             label="Registered Email Address"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="aarav@chatconnect.demo"
+            placeholder="alex.morgan@example.com"
             error={error}
             required
           />

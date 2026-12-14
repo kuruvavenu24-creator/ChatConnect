@@ -9,7 +9,7 @@ import { isValidEmail, passwordsMatch } from '../../utils/validators';
 
 export function ResetPasswordPage() {
   const [searchParams] = useSearchParams();
-  const initialEmail = searchParams.get('email') || 'aarav@chatconnect.demo';
+  const initialEmail = searchParams.get('email') || 'alex.morgan@example.com';
 
   const { resetPasswordByEmail } = useAuth();
   const { addToast } = useToast();

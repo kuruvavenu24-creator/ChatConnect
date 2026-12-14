@@ -13,7 +13,7 @@ export function LoginPage() {
   const location = useLocation();
   const redirectTarget = location.state?.from || '/dashboard';
 
-  const [identifier, setIdentifier] = useState('aarav@chatconnect.demo');
+  const [identifier, setIdentifier] = useState('alex.morgan@example.com');
   const [password, setPassword] = useState('Demo@1234');
   const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState('');
@@ -81,7 +81,7 @@ export function LoginPage() {
             label="Email or Username"
             value={identifier}
             onChange={(event) => setIdentifier(event.target.value)}
-            placeholder="aarav@chatconnect.demo or aarav.sharma"
+            placeholder="alex.morgan@example.com or alexmorgan"
             autoComplete="username"
             required
           />

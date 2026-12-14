@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import {
   Archive,
   Bell,
@@ -9,13 +9,16 @@ import {
   Search,
   Settings,
   Star,
+  User,
   UserCheck,
   Users,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { useChat } from '../../context/ChatContext';
 import { useNotifications } from '../../context/NotificationsContext';
 
 export function Sidebar({ isOpen = false, onClose }) {
+  const { user } = useAuth();
   const { totalUnreadMessages } = useChat();
   const { unreadCount } = useNotifications();
 
@@ -28,6 +31,7 @@ export function Sidebar({ isOpen = false, onClose }) {
     { to: '/archived', label: 'Archived Chats', icon: Archive },
     { to: '/starred', label: 'Starred Messages', icon: Star },
     { to: '/notifications', label: 'Notifications', icon: Bell, badge: unreadCount },
+    { to: '/profile', label: 'Profile', icon: User },
     { to: '/settings', label: 'Settings', icon: Settings },
     { to: '/help', label: 'Help & Support', icon: HelpCircle },
     { to: '/logout', label: 'Logout', icon: LogOut },
@@ -39,6 +43,18 @@ export function Sidebar({ isOpen = false, onClose }) {
       className={`app-sidebar ${isOpen ? 'app-sidebar-open' : ''}`.trim()}
       aria-label="Primary workspace navigation"
     >
+      <div
+        className="instructions-box"
+        style={{ padding: '0.65rem 0.85rem', marginBottom: '1rem' }}
+      >
+        <Link to="/profile" onClick={onClose} style={{ display: 'block', color: 'var(--white)' }}>
+          <strong style={{ display: 'block', fontSize: '0.9rem' }}>
+            {user?.fullName || 'Alex Morgan'}
+          </strong>
+          <small>@{user?.username || 'alexmorgan'}</small>
+        </Link>
+      </div>
+
       <nav aria-label="Workspace navigation">
         <ul className="sidebar-nav-list">
           {navItems.map((item) => {

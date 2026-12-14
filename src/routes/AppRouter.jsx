@@ -8,6 +8,7 @@ import LogoutPage from '../pages/auth/LogoutPage';
 import RegisterPage from '../pages/auth/RegisterPage';
 import ResetPasswordPage from '../pages/auth/ResetPasswordPage';
 import VerifyEmailPage from '../pages/auth/VerifyEmailPage';
+import DashboardPage from '../pages/dashboard/DashboardPage';
 import LandingPage from '../pages/public/LandingPage';
 import { ProtectedRoute } from './ProtectedRoute';
 
@@ -61,16 +62,7 @@ export function AppRouter() {
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
-          <Route
-            path="/dashboard"
-            element={
-              <RouteStagePlaceholder
-                title="Dashboard"
-                description="Workspace metrics and live activity module scheduled for Commit 4."
-                links={[{ to: '/chat', label: 'Open Chat', primary: true }]}
-              />
-            }
-          />
+          <Route path="/dashboard" element={<DashboardPage />} />
           <Route
             path="/contacts"
             element={
