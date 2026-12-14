@@ -70,7 +70,7 @@ export function StarredMessagesPage() {
               const conv = convMap.get(msg.conversationId);
               const targetPath =
                 conv?.type === 'group'
-                  ? `/group-chat/${msg.conversationId}`
+                  ? `/group-chat/${msg.conversationId}?highlight=${msg.id}`
                   : `/chat/${msg.conversationId}?highlight=${msg.id}`;
 
               return (

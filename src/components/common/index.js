@@ -9,6 +9,7 @@ export { ErrorBoundary } from './ErrorBoundary';
 export { Input } from './Input';
 export { LoadingSkeleton } from './LoadingSkeleton';
 export { Modal } from './Modal';
+export { RouteTitleManager } from './RouteTitleManager';
 export { SearchBar } from './SearchBar';
 export { StatusBadge } from './StatusBadge';
 export { ToastContainer } from './ToastContainer';

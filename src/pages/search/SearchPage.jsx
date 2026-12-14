@@ -165,7 +165,7 @@ export function SearchPage() {
                   {results.messages.map((msg) => {
                     const targetPath =
                       msg.conversation?.type === 'group'
-                        ? `/group-chat/${msg.conversationId}`
+                        ? `/group-chat/${msg.conversationId}?highlight=${msg.id}`
                         : `/chat/${msg.conversationId}?highlight=${msg.id}`;
                     return (
                       <li key={msg.id} className="search-result-item">

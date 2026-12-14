@@ -179,6 +179,11 @@ export function ChatPage() {
               onForward={(msg) => setForwardTargetMsg(msg)}
               onToggleStar={(msgId) => {
                 toggleStarMessage(msgId);
+                addToast({
+                  title: 'Star Updated',
+                  message: 'Updated starred message status.',
+                  type: 'info',
+                });
               }}
               onToggleReaction={(msgId, emoji) => toggleReaction(msgId, emoji)}
               onJumpToMessage={(targetId) => {

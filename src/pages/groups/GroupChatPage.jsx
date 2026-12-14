@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, LogOut, Pencil, Shield, UserMinus, UserPlus, Users } from 'lucide-react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ForwardModal } from '../../components/chat/ForwardModal';
 import { MessageComposer } from '../../components/chat/MessageComposer';
 import { MessageList } from '../../components/chat/MessageList';
@@ -13,6 +13,8 @@ import { useToast } from '../../context/ToastContext';
 
 export function GroupChatPage() {
   const { groupId } = useParams();
+  const [searchParams] = useSearchParams();
+  const highlightMessageId = searchParams.get('highlight') || '';
   const navigate = useNavigate();
   const { user } = useAuth();
   const { contacts } = useContacts();
@@ -140,12 +142,22 @@ export function GroupChatPage() {
         <MessageList
           messages={messages}
           currentUserId={user?.id || 'user-101'}
+          highlightMessageId={highlightMessageId}
           onReply={(msg) => setReplyTo(msg)}
-          onEdit={(msgId, txt) => editMessage(msgId, txt)}
-          onDelete={(msgId) => deleteMessage(msgId)}
+          onEdit={(msgId, txt) => {
+            editMessage(msgId, txt);
+            addToast({ title: 'Message Updated', message: 'Edited message locally.', type: 'info' });
+          }}
+          onDelete={(msgId) => {
+            deleteMessage(msgId);
+            addToast({ title: 'Message Deleted', message: 'Replaced with deleted placeholder.', type: 'info' });
+          }}
           onCopy={handleCopyMessage}
           onForward={(msg) => setForwardMsg(msg)}
-          onToggleStar={(msgId) => toggleStarMessage(msgId)}
+          onToggleStar={(msgId) => {
+            toggleStarMessage(msgId);
+            addToast({ title: 'Star Updated', message: 'Toggled message star status.', type: 'info' });
+          }}
           onToggleReaction={(msgId, emoji) => toggleReaction(msgId, emoji)}
           onJumpToMessage={(targetId) =>
             document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'center' })

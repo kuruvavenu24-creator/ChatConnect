@@ -1,4 +1,4 @@
-import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { AppLayout } from '../layouts/AppLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
@@ -21,34 +21,16 @@ import ProfilePage from '../pages/profile/ProfilePage';
 import LandingPage from '../pages/public/LandingPage';
 import SearchPage from '../pages/search/SearchPage';
 import SettingsPage from '../pages/settings/SettingsPage';
+import ForbiddenPage from '../pages/support/ForbiddenPage';
 import HelpPage from '../pages/support/HelpPage';
+import NotFoundPage from '../pages/support/NotFoundPage';
+import OfflinePage from '../pages/support/OfflinePage';
+import ServerErrorPage from '../pages/support/ServerErrorPage';
 import { ProtectedRoute } from './ProtectedRoute';
 
 function AdaptiveHelpLayout() {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <AppLayout /> : <PublicLayout />;
-}
-
-function RouteStagePlaceholder({ title, description, links = [] }) {
-  return (
-    <section className="page-intro">
-      <h1>{title}</h1>
-      <p>{description}</p>
-      {links.length > 0 && (
-        <nav aria-label={`${title} quick navigation`}>
-          <ul>
-            {links.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className={item.primary ? 'cta-primary' : undefined}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-    </section>
-  );
 }
 
 export function AppRouter() {
@@ -96,46 +78,11 @@ export function AppRouter() {
         </Route>
       </Route>
 
-      <Route
-        path="/403"
-        element={
-          <RouteStagePlaceholder
-            title="403 — Access Denied"
-            description="Permission notice page scheduled for Commit 9."
-            links={[{ to: '/', label: 'Return Home' }]}
-          />
-        }
-      />
-      <Route
-        path="/500"
-        element={
-          <RouteStagePlaceholder
-            title="500 — Interface Error"
-            description="Frontend recovery view scheduled for Commit 9."
-            links={[{ to: '/', label: 'Return Home' }]}
-          />
-        }
-      />
-      <Route
-        path="/offline"
-        element={
-          <RouteStagePlaceholder
-            title="Offline Status"
-            description="Offline UI page scheduled for Commit 9."
-            links={[{ to: '/', label: 'Return Home' }]}
-          />
-        }
-      />
-      <Route
-        path="*"
-        element={
-          <RouteStagePlaceholder
-            title="404 — Page Not Found"
-            description="The requested route does not exist."
-            links={[{ to: '/', label: 'Return Home', primary: true }]}
-          />
-        }
-      />
+      <Route path="/403" element={<ForbiddenPage />} />
+      <Route path="/500" element={<ServerErrorPage />} />
+      <Route path="/offline" element={<OfflinePage />} />
+      <Route path="/404" element={<NotFoundPage />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

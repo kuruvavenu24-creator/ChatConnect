@@ -522,9 +522,9 @@ export function SettingsPage() {
           <h2 id="storage-heading">Data &amp; Local Browser Storage</h2>
           <dl style={{ marginBottom: '1rem' }}>
             <dt>Stored Namespaced Keys</dt>
-            <dd>{storageStats.keyCount} active `chatconnect_v1_*` entries</dd>
+            <dd>{storageStats.itemCount} active `chatconnect_v1_*` entries</dd>
             <dt>Estimated Local Footprint</dt>
-            <dd>{storageStats.approxKilobytes} KB stored locally in your browser</dd>
+            <dd>{storageStats.totalKB} KB ({storageStats.totalBytes} bytes) stored locally in your browser</dd>
           </dl>
 
           <div className="form-actions">
