@@ -8,6 +8,7 @@ import LogoutPage from '../pages/auth/LogoutPage';
 import RegisterPage from '../pages/auth/RegisterPage';
 import ResetPasswordPage from '../pages/auth/ResetPasswordPage';
 import VerifyEmailPage from '../pages/auth/VerifyEmailPage';
+import ChatPage from '../pages/chat/ChatPage';
 import DashboardPage from '../pages/dashboard/DashboardPage';
 import LandingPage from '../pages/public/LandingPage';
 import { ProtectedRoute } from './ProtectedRoute';
@@ -138,24 +139,8 @@ export function AppRouter() {
         </Route>
 
         <Route element={<AppLayout pageClass="page-chat" />}>
-          <Route
-            path="/chat"
-            element={
-              <RouteStagePlaceholder
-                title="Messages"
-                description="Interactive chat workspace scheduled for Commit 5."
-              />
-            }
-          />
-          <Route
-            path="/chat/:conversationId"
-            element={
-              <RouteStagePlaceholder
-                title="Conversation"
-                description="Interactive conversation thread scheduled for Commit 5."
-              />
-            }
-          />
+          <Route path="/chat" element={<ChatPage />} />
+          <Route path="/chat/:conversationId" element={<ChatPage />} />
         </Route>
 
         <Route element={<AppLayout pageClass="page-group-chat" />}>
