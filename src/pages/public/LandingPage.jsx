@@ -19,13 +19,13 @@ import { useToast } from '../../context/ToastContext';
 const PREVIEW_THREADS = [
   {
     id: 'direct',
-    name: 'Priya Nair',
-    role: 'Product Designer',
+    name: 'Sarah Chen',
+    role: 'Lead Frontend Architect',
     status: 'online',
     avatar: defaultAvatar,
     messages: [
-      { sender: 'Priya Nair', text: 'Reviewed the Midnight Frost glass contrast — slate and cyan look razor sharp.', time: '10:14 AM', incoming: true },
-      { sender: 'Aarav Sharma', text: 'Awesome! Ready to demo the workspace responsiveness on mobile and desktop.', time: '10:16 AM', incoming: false },
+      { sender: 'Sarah Chen', text: 'Reviewed the Midnight Frost glass contrast — slate and cyan look razor sharp.', time: '10:14 AM', incoming: true },
+      { sender: 'Alex Morgan', text: 'Awesome! Ready to demo the workspace responsiveness on mobile and desktop.', time: '10:16 AM', incoming: false },
     ],
   },
   {
@@ -36,8 +36,8 @@ const PREVIEW_THREADS = [
     avatar: defaultGroup,
     isGroup: true,
     messages: [
-      { sender: 'Kabir Verma', text: 'Shared the React Context persistence notes in Starred Messages.', time: '09:42 AM', incoming: true },
-      { sender: 'Aarav Sharma', text: 'Pinned them! Search and message reactions are also interactive now.', time: '09:45 AM', incoming: false },
+      { sender: 'Marcus Johnson', text: 'Shared the React Context persistence notes in Starred Messages.', time: '09:42 AM', incoming: true },
+      { sender: 'Alex Morgan', text: 'Pinned them! Search and message reactions are also interactive now.', time: '09:45 AM', incoming: false },
     ],
   },
 ];

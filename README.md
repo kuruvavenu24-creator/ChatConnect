@@ -1,126 +1,133 @@
-# ChatConnect &ndash; Real-Time Chat Application
+# ChatConnect &mdash; Real-Time Chat Application (Frontend Implementation)
 
-## Development Phase 1: Complete HTML5 Structure Only
+**ChatConnect** is an interactive, responsive, commercial-grade frontend application built with **React 19, Vite 6, React Router 7, Context API, Lucide React icons, and Modular CSS3**, styled using the **Midnight Frost (Dark Navy & Cyan Glassmorphism)** design system.
 
-**ChatConnect** is a modern, scalable real-time messaging platform designed for direct conversations, organized group communication, and secure workspace collaboration.
-
-This repository currently contains **Phase 1**, which establishes the complete, accessible, semantic **HTML5-only** multi-page foundation. No CSS, JavaScript, React, or backend implementation is included in this phase.
-
----
-
-## Planned Technology Stack (Future Phases)
-
-- **Frontend:** React.js
-- **Backend:** Node.js &amp; Express.js
-- **Real-Time Communication:** Socket.io
-- **Database:** MongoDB
-- **Authentication:** JSON Web Tokens (JWT)
-- **Planned Capabilities:** File sharing, real-time notifications, group conversations, presence tracking, and full message management
+> **Important Scope Notice (Frontend Simulation Only):**
+> This implementation covers the **complete frontend application** using React state, `localStorage`, and `sessionStorage` to simulate realistic messaging, authentication, contacts, groups, search, and preferences. **Backend services (Node.js / Express), databases (MongoDB / MySQL), server-issued JWT security, and Socket.io / WebSocket multi-device sync are NOT implemented in this phase.**
 
 ---
 
-## Project Architecture (Phase 1)
+## Visual Design System &mdash; Midnight Frost
 
-```text
-ChatConnect/
-│
-├── index.html
-│
-├── pages/
-│   ├── login.html
-│   ├── register.html
-│   ├── forgot-password.html
-│   ├── reset-password.html
-│   ├── dashboard.html
-│   ├── chat.html
-│   ├── contacts.html
-│   ├── groups.html
-│   ├── group-chat.html
-│   ├── profile.html
-│   ├── settings.html
-│   ├── notifications.html
-│   ├── search.html
-│   ├── archived-chats.html
-│   ├── starred-messages.html
-│   ├── help.html
-│   └── 404.html
-│
-├── components/
-│   ├── header.html
-│   ├── sidebar.html
-│   ├── chat-header.html
-│   ├── message-item.html
-│   ├── conversation-item.html
-│   └── notification-item.html
-│
-└── README.md
+| Role | Hex Token | CSS Variable |
+|---|---|---|
+| Primary Background | `#0F172A` | `--navy` |
+| Primary Accent | `#06B6D4` | `--cyan` |
+| Secondary Surface | `#1E293B` | `--slate` |
+| Deep Teal | `#164E63` | `--teal` |
+| Primary Text | `#E2E8F0` | `--white` |
+| Secondary Text | `#94A3B8` | `--grey` |
+| Success | `#16A34A` | `--success` |
+| Warning | `#F59E0B` | `--warning` |
+| Error / Danger | `#DC2626` | `--danger` |
+
+---
+
+## Quick Start & Local Development
+
+### Prerequisites
+- Node.js 18+ and npm 9+
+
+### Commands
+```bash
+# Install dependencies
+npm install
+
+# Start Vite development server
+npm run dev
+
+# Build optimized production bundle
+npm run build
+
+# Preview production bundle locally
+npm run preview
 ```
 
 ---
 
-## Pages Overview
+## Demo Credentials & Accounts
 
-### Landing Page
-- `index.html` &mdash; Public welcome page presenting ChatConnect branding, primary navigation, hero overview, platform capabilities, real-time messaging introduction, group communication overview, security/privacy highlights, feature directory, and login/registration CTAs.
+You can click **Try Instant Demo** on the landing page, select a one-click demo persona on `/login`, register a local account, or sign in with the seeded profiles below:
 
-### Authentication Flow (`pages/`)
-- `pages/login.html` &mdash; Sign-in form with email/username, password, remember-me checkbox, forgot-password link, and registration link.
-- `pages/register.html` &mdash; Account creation form with full name, username pattern validation, email, password, confirm password, and terms acceptance checkbox.
-- `pages/forgot-password.html` &mdash; Recovery instructions and registered email request form.
-- `pages/reset-password.html` &mdash; Password reset form with new password and confirmation fields.
+| Name | Email | Username | Demo Password |
+|---|---|---|---|
+| **Alex Morgan** | `alex.morgan@example.com` | `alexmorgan` | `Demo@1234` |
+| **Jordan Taylor** | `jordan.taylor@example.com` | `jordantaylor` | `Demo@1234` |
 
-### Core Messaging &amp; Workspace (`pages/`)
-- `pages/dashboard.html` &mdash; Authenticated workspace home featuring application header, navigation sidebar, welcome banner, profile summary, conversation/message/group summary counts, recent chats, activity feed, and suggested contacts.
-- `pages/chat.html` &mdash; Full direct messaging interface containing:
-  - **Conversation Sidebar:** Search, new conversation link, All/Unread/Group filters, avatars, message previews, timestamps, unread counts, and online/offline status.
-  - **Active Conversation Header:** Contact avatar, name, username, online/offline indicator, last seen placeholder, call button placeholders, in-chat search, and disclosure options.
-  - **Message History:** Semantic `<article>` messages supporting text, sent/received states, timestamps, date separators, edited indicator, deleted placeholder, reply-to-message blockquotes, forwarded messages, delivery status, read receipts, system notifications, and unread separator.
-  - **Message Composer:** Reply preview panel, `maxlength="2000"` textarea, file input, attachment/emoji placeholders, and send button.
-- `pages/contacts.html` &mdash; Contact search, All/Online/Offline sections, availability status, last seen placeholders, start conversation links, and add contact form.
-- `pages/groups.html` &mdash; Create group form (name, description, image upload, member selection) and existing groups directory with member counts and admin info.
-- `pages/group-chat.html` &mdash; Group messaging workspace with group header, sender-identified messages, replies/forwards, composer, and group information/member roster sidebar.
-
-### Account, Organization &amp; Support (`pages/`)
-- `pages/profile.html` &mdash; Profile overview (avatar, name, username, email, bio, join date, online status) and edit profile form with image upload.
-- `pages/settings.html` &mdash; Organized into Account Settings, Privacy Settings, Notification Preferences, Security Settings (active sessions and logout from other sessions), and Account Management (logout and deletion request).
-- `pages/notifications.html` &mdash; Categorized notifications (All, Unread, Messages, Groups, Contact Requests) with timestamps, mark-as-read placeholders, and preferences link.
-- `pages/search.html` &mdash; Global search form and categorized results across Messages, Contacts, and Groups.
-- `pages/archived-chats.html` &mdash; Archived conversation list with previews, archive timestamps, restore placeholders, and open chat links.
-- `pages/starred-messages.html` &mdash; Bookmarked messages with original sender, conversation context, timestamp, and jump-to-original links.
-- `pages/help.html` &mdash; Help center with FAQ disclosures (`<details>`/`<summary>`), account/messaging/privacy support sections, and contact support form.
-- `pages/404.html` &mdash; Error page with recovery links to Dashboard and Homepage.
+When creating a new account in `/register`, the simulated verification page accepts demo code **`482910`** (or any 4&ndash;8 character code).
 
 ---
 
-## Reusable Component Templates &amp; Future React Conversion
+## Key Frontend Features
 
-Standalone HTML5 documents do not natively import external HTML partials without JavaScript or a build pipeline. To preserve full independent rendering for every page in Phase 1 while preparing clean boundaries for Phase 2 React migration:
-
-1. **Every page in `pages/` is self-contained** and renders completely on its own when opened directly in any browser.
-2. **`components/` provides canonical HTML5 structural references** for future React JSX components:
-   - `components/header.html` &rarr; Future `Header` component
-   - `components/sidebar.html` &rarr; Future `Sidebar` component
-   - `components/chat-header.html` &rarr; Future `ChatHeader` component
-   - `components/message-item.html` &rarr; Future `MessageItem` component
-   - `components/conversation-item.html` &rarr; Future `ConversationItem` component
-   - `components/notification-item.html` &rarr; Future `NotificationItem` component
-3. Each component file is also wrapped in a valid HTML5 document preview so it can be inspected independently in a browser, and includes inline documentation mapping `data-*` attributes and classes to future React props.
+- **Public SaaS Landing Page (`/`)**: Hero overview, interactive preview switcher (Direct Chat vs. Group Channel), capability cards, architecture directory, and mobile menu toggle.
+- **Authentication Interfaces (`/login`, `/register`, `/verify-email`, `/forgot-password`, `/reset-password`, `/logout`)**: Field validation, password visibility toggle, live 4-bar strength indicator, `localStorage` vs. `sessionStorage` persistence via **Remember Me**, and simulated email verification / password recovery flows.
+- **Authenticated Workspace Shell & Dashboard (`/dashboard`)**: Live metrics calculated dynamically from Context state, quick availability status selector, online contacts cards, recent conversation links, and recent activity timeline.
+- **Interactive Chat Workspace (`/chat`, `/chat/:conversationId`)**:
+  - Conversation sidebar with thread search and **All / Unread / Groups** filters
+  - Send messages with **Enter to Send** / **Shift+Enter**, attachment preview badges, and emoji picker
+  - Simulated typing indicator and auto-replies when messaging online contacts
+  - **Reply**, **Edit**, **Delete**, **Copy**, **Forward** (modal destination picker), **Emoji Reactions**, and **Star** actions per message
+  - In-conversation message search with `<mark>` match highlights and deep-link scrolling (`?highlight=...`)
+  - Simulated Voice / Video call preview modals and draft persistence per thread in `sessionStorage`
+- **Contacts Directory (`/contacts`)**: Alphabetical A&ndash;Z grouping, All / Online / Offline / Favorites filters, contact preview modal, Add/Edit/Delete contact CRUD modals, and one-click Start Chat.
+- **Group Channels & Group Chat (`/groups`, `/group-chat/:groupId`)**: Create and edit groups with avatar preview upload, add/remove participants, member roster panel with online status, and leave group confirmation.
+- **Notifications, Global Search, Archives & Starred (`/notifications`, `/search`, `/archived`, `/starred`)**:
+  - Categorized notifications with read/unread toggles, delete, and interactive Accept/Decline contact invitation
+  - Unified search across contacts, conversations, groups, and message content with `<mark>` keyword highlighting
+  - Restore or permanently delete archived chats; view and jump directly to bookmarked starred messages
+- **Profile, Settings & Help Center (`/profile`, `/settings`, `/help`)**:
+  - Editable display profile with local image avatar preview
+  - Multi-section preferences panel (Account, Profile, Appearance density/glow/reduced-motion, Notifications, Privacy, Chat, Accessibility high-contrast/focus ring, Keyboard Shortcuts, Data & Storage JSON export + reset)
+  - Searchable FAQ accordion and simulated support/feedback submission forms
+- **Resilient UX & Error Views (`/403`, `/404`, `/500`, `/offline`)**: React `ErrorBoundary`, accessible focus-managed modals, toast confirmations, offline status notice banner, and keyboard shortcuts overlay (`?`).
 
 ---
 
-## Structural Hooks for Future Integration
+## Keyboard Shortcuts
 
-- **Section &amp; Element IDs:** Unique IDs on major page landmarks, forms, inputs, and interactive regions.
-- **Consistent Classes:** Shared class names (`.app-header`, `.app-sidebar`, `.conversation-item`, `.message-item`, `.notification-item`, `.contact-card`, `.group-card`) ready for Phase 2 styling and component extraction.
-- **Data Attributes:** Semantic hooks including `data-user-id`, `data-current-user-id`, `data-conversation-id`, `data-group-id`, `data-message-id`, `data-sender-id`, `data-notification-id`, `data-status`, `data-unread-count`, and `data-api-endpoint`.
-- **HTML5 Validation:** Native `required`, `minlength`, `maxlength`, `pattern`, `type="email"`, `type="search"`, `type="password"`, and `type="file"` constraints throughout all forms.
+| Shortcut | Action |
+|---|---|
+| `Ctrl + K` / `Cmd + K` | Focus global header search or open Global Search |
+| `/` | Toggle in-conversation search inside the chat header |
+| `Enter` | Send message (when **Press Enter to Send** is enabled) |
+| `Shift + Enter` | Insert newline in message composer |
+| `Esc` | Close active modal, dropdown, emoji picker, mobile drawer, or cancel reply |
+| `?` | Toggle Keyboard Shortcuts helper dialog |
 
 ---
 
-## Phase 1 Compliance Checklist
+## Frontend Architecture
 
-- Pure HTML5 markup only across all 24 HTML pages and component templates.
-- Zero CSS files, `<style>` blocks, or inline `style` attributes.
-- Zero JavaScript files, `<script>` tags, or inline event handlers (`on*`).
-- Semantic HTML5 landmarks (`<header>`, `<nav>`, `<main>`, `<aside>`, `<section>`, `<article>`, `<footer>`) and accessible `<label>` associations on every form control.
-- Valid relative navigation links across `index.html`, `pages/*`, and `components/*`.
+```text
+src/
+├── assets/          # Brand SVG logo, default user avatar, and default group avatar
+├── components/
+│   ├── auth/        # Shared PasswordField with visibility & strength indicator
+│   ├── chat/        # ConversationSidebar, ChatHeader, MessageList, MessageBubble, Composer, Modals
+│   ├── common/      # Button, Input, Avatar, Badge, StatusBadge, Modal, ConfirmDialog, Dropdown, Tooltip, SearchBar, EmptyState, LoadingSkeleton, ToastContainer, ErrorBoundary, RouteTitleManager
+│   ├── contacts/    # ContactFormModal & ContactPreviewModal
+│   ├── groups/      # GroupFormModal
+│   └── layout/      # Header, Sidebar, Footer
+├── context/         # AuthContext, SettingsContext, ContactsContext, NotificationsContext, ChatContext, ToastContext
+├── data/            # Seeded realistic mock data (DEMO_USERS, INITIAL_CONTACTS, INITIAL_CONVERSATIONS, INITIAL_MESSAGES, INITIAL_NOTIFICATIONS, DEFAULT_SETTINGS, INITIAL_FAQ)
+├── hooks/           # useLocalStorage, useDebounce, useMediaQuery, useKeyboardShortcuts
+├── layouts/         # PublicLayout, AuthLayout, AppLayout
+├── pages/           # public/, auth/, dashboard/, chat/, contacts/, groups/, notifications/, search/, profile/, settings/, support/
+├── routes/          # AppRouter & ProtectedRoute guard
+├── services/        # storageService.js abstracting LocalStorage & SessionStorage persistence
+├── styles/          # Modular CSS3: tokens.css, base.css, layout.css, components.css, pages.css, responsive.css, utilities.css
+└── utils/           # storage.js, formatTime.js, validators.js, idGenerator.js
+```
+
+> **Legacy Reference Files Preserved:** Root `landing.html`, `pages/*.html`, `components/*.html`, and `css/*.css` from earlier static HTML/CSS phases are retained untouched alongside `src/`.
+
+---
+
+## Browser Storage Simulation Model
+
+All stateful collections persist safely using `chatconnect_v1_*` keys:
+- **`localStorage`**: `registered_users`, `session` (when Remember Me is enabled), `contacts`, `conversations`, `messages`, `notifications`, and `settings`
+- **`sessionStorage`**: `session` (when Remember Me is disabled) and temporary per-thread composer drafts (`draft_chat-*`)
+
+You can inspect storage usage, export a full JSON snapshot, or reset everything back to seeded demo data anytime under **Settings &rarr; Data & Storage**.

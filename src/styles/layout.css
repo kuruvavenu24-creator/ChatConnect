@@ -313,7 +313,8 @@
   border-color: rgba(239, 68, 68, 0.35);
 }
 
-.mobile-sidebar-backdrop {
+.mobile-sidebar-backdrop,
+.sidebar-mobile-header {
   display: none;
 }
 
@@ -400,6 +401,7 @@
     "sb mn"
     "ft ft";
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 .page-app > .app-header {

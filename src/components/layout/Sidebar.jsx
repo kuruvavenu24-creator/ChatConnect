@@ -12,6 +12,7 @@ import {
   User,
   UserCheck,
   Users,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useChat } from '../../context/ChatContext';
@@ -43,6 +44,18 @@ export function Sidebar({ isOpen = false, onClose }) {
       className={`app-sidebar ${isOpen ? 'app-sidebar-open' : ''}`.trim()}
       aria-label="Primary workspace navigation"
     >
+      <div className="sidebar-mobile-header">
+        <strong>ChatConnect Menu</strong>
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          onClick={onClose}
+          aria-label="Close navigation drawer"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+      </div>
+
       <div
         className="instructions-box"
         style={{ padding: '0.65rem 0.85rem', marginBottom: '1rem' }}

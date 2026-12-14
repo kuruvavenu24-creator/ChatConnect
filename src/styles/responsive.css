@@ -13,29 +13,11 @@
   .page-chat > main.chat-workspace {
     grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
   }
-
-  .chat-header {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "av nm"
-      "av us"
-      "av st"
-      "ct ct"
-      "se se"
-      "mo mo";
-  }
-
-  .chat-header-controls {
-    margin-top: var(--s3);
-  }
-
-  .chat-header-more {
-    justify-self: start;
-  }
 }
 
 @media (max-width: 1100px) {
   .app-header {
+    position: relative;
     flex-wrap: wrap;
     gap: 0.6rem 1rem;
   }
@@ -48,27 +30,45 @@
     display: inline-flex;
   }
 
+  .sidebar-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--s3);
+    padding-bottom: var(--s2);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
   .page-app,
-  .page-app.page-group-chat {
+  .page-app.page-group-chat,
+  .page-app.page-chat {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
     grid-template-areas:
       "hd"
       "mn"
-      "in"
       "ft";
+  }
+
+  .page-app.page-chat > .site-footer,
+  .page-app.page-group-chat > .site-footer {
+    display: block;
   }
 
   .app-sidebar {
     position: fixed;
-    top: var(--header-h);
+    top: 0;
     left: 0;
     bottom: 0;
-    z-index: 95;
+    z-index: 120;
     width: min(280px, 84vw);
-    height: auto;
+    height: 100dvh;
     transform: translateX(-104%);
     transition: transform 0.22s var(--ease);
-    background: rgba(15, 23, 42, 0.96);
+    background: rgba(15, 23, 42, 0.97);
     border-right: 1px solid var(--line-strong);
     box-shadow: var(--glow-hover);
   }
@@ -80,9 +80,9 @@
   .mobile-sidebar-backdrop {
     display: block;
     position: fixed;
-    inset: var(--header-h) 0 0 0;
-    z-index: 90;
-    background: rgba(2, 6, 23, 0.64);
+    inset: 0;
+    z-index: 115;
+    background: rgba(2, 6, 23, 0.68);
   }
 
   .site-header .public-nav {
@@ -101,10 +101,27 @@
   }
 
   .page-chat > main.chat-workspace {
-    height: calc(100vh - var(--header-h));
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .conversation-sidebar {
+    max-height: 400px;
+  }
+
+  .active-conversation {
+    min-height: 540px;
+  }
+
+  .message-history {
+    max-height: 60vh;
+    min-height: 280px;
   }
 
   .page-app.page-group-chat > main {
+    grid-column: auto;
     grid-template-columns: 1fr;
     height: auto;
     min-height: 0;
@@ -143,25 +160,6 @@
   .auth-header nav ul {
     flex-wrap: nowrap;
     white-space: nowrap;
-  }
-
-  .page-chat > main.chat-workspace {
-    grid-template-columns: 1fr;
-    height: auto;
-    min-height: 0;
-  }
-
-  .conversation-sidebar {
-    max-height: 400px;
-  }
-
-  .active-conversation {
-    min-height: 540px;
-  }
-
-  .message-history {
-    max-height: 60vh;
-    min-height: 280px;
   }
 
   .metrics-list {
@@ -233,19 +231,23 @@
   }
 
   .chat-header {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "av nm"
-      "av us"
-      "st st"
-      "ct ct"
-      "se se"
-      "mo mo";
+      "av nm nm"
+      "av us us"
+      "st st st"
+      "ct ct mo"
+      "se se se";
     padding: var(--s4);
   }
 
+  .chat-header-controls {
+    margin-top: var(--s2);
+  }
+
   .chat-header-more {
-    justify-self: stretch;
+    justify-self: end;
+    margin-top: var(--s2);
   }
 
   .message-history {

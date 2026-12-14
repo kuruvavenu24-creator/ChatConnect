@@ -19,7 +19,7 @@ export function MessageList({
   onToggleReaction,
   onJumpToMessage,
 }) {
-  const bottomRef = useRef(null);
+  const containerRef = useRef(null);
 
   useEffect(() => {
     if (highlightMessageId) {
@@ -29,7 +29,9 @@ export function MessageList({
         return;
       }
     }
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    if (containerRef.current) {
+      containerRef.current.scrollTop = containerRef.current.scrollHeight;
+    }
   }, [messages.length, typingPartnerName, highlightMessageId]);
 
   const filteredMessages = searchQuery.trim()
@@ -42,7 +44,7 @@ export function MessageList({
   let firstUnreadRendered = false;
 
   return (
-    <div className="message-history" aria-label="Conversation messages">
+    <div ref={containerRef} className="message-history" aria-label="Conversation messages">
       {filteredMessages.length === 0 ? (
         <EmptyState
           icon={MessageSquare}
@@ -108,7 +110,6 @@ export function MessageList({
         </div>
       )}
 
-      <div ref={bottomRef} />
     </div>
   );
 }

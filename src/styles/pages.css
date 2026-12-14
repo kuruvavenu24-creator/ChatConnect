@@ -262,14 +262,12 @@
   font-size: 0.84rem;
 }
 
-.filter-tab-active {
+.filter-tabs .filter-tab.filter-tab-active,
+.filter-tabs .filter-tab.filter-tab-active:hover {
   background: linear-gradient(135deg, #22D3EE, var(--cyan));
   color: var(--navy);
   border-color: transparent;
-}
-
-.filter-tab-active:hover {
-  color: var(--navy);
+  box-shadow: 0 4px 16px rgba(6, 182, 212, 0.35);
 }
 
 .notification-item {
@@ -295,21 +293,35 @@
 }
 
 /* Chat Workspace */
+.page-app.page-chat,
+.page-app.page-group-chat {
+  height: 100vh;
+  overflow: hidden;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.page-app.page-chat > .site-footer,
+.page-app.page-group-chat > .site-footer {
+  display: none;
+}
+
 .page-chat > main.chat-workspace {
   display: grid;
-  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
   gap: var(--s4);
   align-content: stretch;
   align-items: stretch;
   height: calc(100vh - var(--header-h));
-  min-height: 560px;
+  min-height: 520px;
   padding: var(--s4);
+  overflow: hidden;
 }
 
 .page-app .chat-workspace > section {
   padding: 0;
   margin: 0;
   min-height: 0;
+  min-width: 0;
   border-radius: var(--r-lg);
 }
 
@@ -319,6 +331,7 @@
 
 .conversation-sidebar {
   overflow-y: auto;
+  min-width: 0;
   padding: var(--s4) !important;
   display: flex;
   flex-direction: column;
@@ -340,18 +353,20 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
 }
 
 .chat-header {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   grid-template-areas:
-    "av nm ct"
-    "av us ct"
-    "av st ct"
-    "se se mo";
-  gap: 0.15rem var(--s4);
+    "av nm ct mo"
+    "av us ct mo"
+    "av st ct mo"
+    "se se se se";
+  gap: 0.15rem var(--s3);
   align-items: center;
+  min-width: 0;
   padding: var(--s4) var(--s5);
   background: rgba(15, 23, 42, 0.45);
   border-bottom: 1px solid var(--line);
@@ -401,7 +416,6 @@
 .chat-header-more {
   grid-area: mo;
   justify-self: end;
-  margin-top: var(--s3);
 }
 
 .message-history {
