@@ -1,0 +1,319 @@
+/* ==========================================================================
+   ChatConnect — Responsive Midnight Frost Breakpoints
+   Desktop, Laptop, Tablet & Mobile
+   ========================================================================== */
+
+@media (max-width: 1500px) {
+  .site-header .brand-tagline {
+    display: none;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .page-chat > main.chat-workspace {
+    grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+  }
+
+  .chat-header {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "av nm"
+      "av us"
+      "av st"
+      "ct ct"
+      "se se"
+      "mo mo";
+  }
+
+  .chat-header-controls {
+    margin-top: var(--s3);
+  }
+
+  .chat-header-more {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 1100px) {
+  .app-header {
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+  }
+
+  .global-search-form {
+    min-width: 170px;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .page-app,
+  .page-app.page-group-chat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "hd"
+      "mn"
+      "in"
+      "ft";
+  }
+
+  .app-sidebar {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    bottom: 0;
+    z-index: 95;
+    width: min(280px, 84vw);
+    height: auto;
+    transform: translateX(-104%);
+    transition: transform 0.22s var(--ease);
+    background: rgba(15, 23, 42, 0.96);
+    border-right: 1px solid var(--line-strong);
+    box-shadow: var(--glow-hover);
+  }
+
+  .app-sidebar.app-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    z-index: 90;
+    background: rgba(2, 6, 23, 0.64);
+  }
+
+  .site-header .public-nav {
+    display: none;
+    width: 100%;
+    padding-top: 0.5rem;
+  }
+
+  .site-header .public-nav.public-nav-open {
+    display: block;
+  }
+
+  .site-header .public-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-chat > main.chat-workspace {
+    height: calc(100vh - var(--header-h));
+  }
+
+  .page-group-chat > main {
+    height: auto;
+    overflow: visible;
+  }
+
+  .page-app.page-group-chat main > .message-history {
+    max-height: 60vh;
+  }
+
+  .group-info-panel {
+    position: static;
+    height: auto;
+    margin: 0 clamp(1rem, 3vw, 2.25rem) var(--s5);
+    border-width: 1px;
+    border-radius: var(--r-lg);
+    background: var(--glass);
+  }
+
+  .landing-main {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-main > .feature-highlight {
+    grid-column: 1 / -1;
+  }
+
+  .hero-preview-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-header nav {
+    flex: 1 1 100%;
+    margin-left: 0;
+    overflow-x: auto;
+  }
+
+  .auth-header nav ul {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .page-chat > main.chat-workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+
+  .conversation-sidebar {
+    max-height: 400px;
+  }
+
+  .active-conversation {
+    min-height: 540px;
+  }
+
+  .message-history {
+    max-height: 60vh;
+    min-height: 280px;
+  }
+
+  .metrics-list {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .metrics-list dt {
+    margin-top: var(--s3);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header,
+  .site-header,
+  .auth-header {
+    padding: 0.6rem 1rem;
+  }
+
+  .global-search-form {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .hide-on-compact {
+    display: none;
+  }
+
+  .header-user-profile {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .header-user-profile > p {
+    white-space: normal;
+    max-width: 190px;
+    text-align: right;
+    font-size: 0.82rem;
+  }
+
+  .header-utility-nav {
+    order: 2;
+  }
+
+  .page-app > main {
+    padding: var(--s4) var(--s3) var(--s5);
+  }
+
+  .page-app main > section,
+  .page-intro,
+  .group-info-panel {
+    border-radius: var(--r);
+  }
+
+  .profile-summary-card,
+  .profile-overview {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .profile-summary-card dl,
+  .profile-overview dl {
+    justify-self: stretch;
+    text-align: left;
+  }
+
+  .chat-header {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "av nm"
+      "av us"
+      "st st"
+      "ct ct"
+      "se se"
+      "mo mo";
+    padding: var(--s4);
+  }
+
+  .chat-header-more {
+    justify-self: stretch;
+  }
+
+  .message-history {
+    padding: var(--s4);
+  }
+
+  .message-item {
+    max-width: 92%;
+  }
+
+  .message-composer {
+    padding: var(--s3) var(--s4);
+  }
+
+  .message-composer form {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-actions {
+    justify-content: stretch;
+  }
+
+  .composer-actions > * {
+    flex: 1;
+  }
+
+  .form-actions > * {
+    flex: 1 1 100%;
+  }
+
+  fieldset {
+    padding: var(--s3) var(--s4);
+  }
+
+  .feature-directory {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-directory dt {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  dl {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  dd {
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-list,
+  .groups-list,
+  .capabilities-list,
+  .contact-suggestions-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions a {
+    text-align: center;
+    justify-content: center;
+  }
+}

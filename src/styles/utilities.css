@@ -1,0 +1,60 @@
+/* ==========================================================================
+   ChatConnect — Minimal Semantic Utilities
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-muted {
+  color: var(--grey);
+}
+
+.text-cyan {
+  color: var(--cyan-hi);
+}
+
+.text-success {
+  color: var(--success-bright);
+}
+
+.text-warning {
+  color: var(--warning-text);
+}
+
+.text-danger {
+  color: var(--danger-text);
+}
+
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.flex-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.stack-sm {
+  display: grid;
+  gap: var(--s2);
+}
+
+.stack-md {
+  display: grid;
+  gap: var(--s4);
+}
