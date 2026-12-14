@@ -8,12 +8,16 @@ import LogoutPage from '../pages/auth/LogoutPage';
 import RegisterPage from '../pages/auth/RegisterPage';
 import ResetPasswordPage from '../pages/auth/ResetPasswordPage';
 import VerifyEmailPage from '../pages/auth/VerifyEmailPage';
+import ArchivedChatsPage from '../pages/chat/ArchivedChatsPage';
 import ChatPage from '../pages/chat/ChatPage';
+import StarredMessagesPage from '../pages/chat/StarredMessagesPage';
 import ContactsPage from '../pages/contacts/ContactsPage';
 import DashboardPage from '../pages/dashboard/DashboardPage';
 import GroupChatPage from '../pages/groups/GroupChatPage';
 import GroupsPage from '../pages/groups/GroupsPage';
+import NotificationsPage from '../pages/notifications/NotificationsPage';
 import LandingPage from '../pages/public/LandingPage';
+import SearchPage from '../pages/search/SearchPage';
 import { ProtectedRoute } from './ProtectedRoute';
 
 function RouteStagePlaceholder({ title, description, links = [] }) {
@@ -69,42 +73,10 @@ export function AppRouter() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/contacts" element={<ContactsPage />} />
           <Route path="/groups" element={<GroupsPage />} />
-          <Route
-            path="/notifications"
-            element={
-              <RouteStagePlaceholder
-                title="Notifications"
-                description="Notification center module scheduled for Commit 7."
-              />
-            }
-          />
-          <Route
-            path="/search"
-            element={
-              <RouteStagePlaceholder
-                title="Global Search"
-                description="Application-wide search module scheduled for Commit 7."
-              />
-            }
-          />
-          <Route
-            path="/archived"
-            element={
-              <RouteStagePlaceholder
-                title="Archived Chats"
-                description="Archived conversations module scheduled for Commit 7."
-              />
-            }
-          />
-          <Route
-            path="/starred"
-            element={
-              <RouteStagePlaceholder
-                title="Starred Messages"
-                description="Starred messages module scheduled for Commit 7."
-              />
-            }
-          />
+          <Route path="/notifications" element={<NotificationsPage />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/archived" element={<ArchivedChatsPage />} />
+          <Route path="/starred" element={<StarredMessagesPage />} />
           <Route
             path="/profile"
             element={
@@ -133,6 +105,7 @@ export function AppRouter() {
         <Route element={<AppLayout pageClass="page-group-chat" />}>
           <Route path="/group-chat" element={<Navigate to="/groups" replace />} />
           <Route path="/group-chat/:groupId" element={<GroupChatPage />} />
+          <Route path="/groups/:groupId" element={<GroupChatPage />} />
         </Route>
       </Route>
 

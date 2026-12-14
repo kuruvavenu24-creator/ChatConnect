@@ -295,7 +295,7 @@ export function DashboardPage() {
                 <strong>{item.title}</strong>
                 {!item.read && <Badge tone="cyan">Unread</Badge>}
               </p>
-              <p className="text-muted">{item.body}</p>
+              <p className="text-muted">{item.description || item.body}</p>
               <time dateTime={item.createdAt}>{formatRelativeDateTime(item.createdAt)}</time>
             </li>
           ))}
