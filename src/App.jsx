@@ -1,11 +1,18 @@
 import { BrowserRouter } from 'react-router-dom';
-import AppRouter from './routes/AppRouter.jsx';
+import { ErrorBoundary, ToastContainer } from './components/common';
+import { AppProviders } from './context/AppProviders';
+import AppRouter from './routes/AppRouter';
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppRouter />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <AppProviders>
+        <BrowserRouter>
+          <AppRouter />
+          <ToastContainer />
+        </BrowserRouter>
+      </AppProviders>
+    </ErrorBoundary>
   );
 }
 

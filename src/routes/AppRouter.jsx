@@ -1,96 +1,291 @@
-import { Link, Route, Routes } from 'react-router-dom';
-import logo from '../assets/logo.svg';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import { AppLayout } from '../layouts/AppLayout';
+import { AuthLayout } from '../layouts/AuthLayout';
+import { PublicLayout } from '../layouts/PublicLayout';
+import { ProtectedRoute } from './ProtectedRoute';
 
-function BootstrapPlaceholder() {
+function RouteStagePlaceholder({ title, description, links = [] }) {
   return (
-    <div id="react-bootstrap-page" className="page-auth">
-      <header className="auth-header">
-        <p className="brand-identity">
-          <Link to="/" className="brand-link" aria-label="ChatConnect Home">
-            <img src={logo} alt="ChatConnect logo" className="brand-logo" />
-            <strong>ChatConnect</strong>
-          </Link>
-        </p>
-        <nav aria-label="Initialization links">
+    <section className="page-intro">
+      <h1>{title}</h1>
+      <p>{description}</p>
+      {links.length > 0 && (
+        <nav aria-label={`${title} quick navigation`}>
           <ul>
-            <li><a href="/landing.html">Static Landing Page</a></li>
-            <li><a href="/pages/dashboard.html">Static Dashboard</a></li>
-            <li><a href="/pages/chat.html">Static Chat Page</a></li>
+            {links.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} className={item.primary ? 'cta-primary' : undefined}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
-      </header>
-
-      <main className="auth-main">
-        <section className="auth-card" aria-labelledby="init-heading">
-          <h1 id="init-heading">ChatConnect React Foundation</h1>
-          <p className="auth-subtitle">
-            Vite + React + React Router initialization is complete with the Midnight Frost stylesheet architecture active.
-          </p>
-          <div className="instructions-box">
-            <dl>
-              <dt>Build Tool</dt>
-              <dd>Vite (ES Modules + JSX)</dd>
-              <dt>Design System</dt>
-              <dd>Midnight Frost &mdash; Dark Navy &amp; Cyan Glassmorphism</dd>
-              <dt>Status</dt>
-              <dd><data value="online"><span aria-hidden="true">&#9679;</span> Ready for Page Conversion</data></dd>
-            </dl>
-          </div>
-          <nav className="auth-secondary-links" aria-label="Static reference links">
-            <ul>
-              <li><a href="/landing.html">Open Preserved Static Landing Page</a></li>
-              <li><Link to="/routes-check">Verify Fallback Router Route</Link></li>
-            </ul>
-          </nav>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <p>&copy; <time dateTime="2026">2026</time> ChatConnect. React + Vite Initialization.</p>
-      </footer>
-    </div>
+      )}
+    </section>
   );
 }
 
-function RouteFallbackPlaceholder() {
-  return (
-    <div id="react-fallback-page" className="page-error">
-      <header className="auth-header">
-        <p className="brand-identity">
-          <Link to="/" className="brand-link" aria-label="ChatConnect Home">
-            <img src={logo} alt="ChatConnect logo" className="brand-logo" />
-            <strong>ChatConnect</strong>
-          </Link>
-        </p>
-      </header>
-
-      <main className="error-main">
-        <section id="not-found-section" aria-labelledby="route-fallback-heading">
-          <h1 id="route-fallback-heading">Route Not Configured Yet</h1>
-          <p>
-            React Router is active. Full application routes will be wired during the page conversion phase.
-          </p>
-          <nav aria-label="Recovery navigation">
-            <ul>
-              <li><Link to="/">Return to React Entry</Link></li>
-              <li><a href="/landing.html">View Static Landing Page</a></li>
-            </ul>
-          </nav>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <p>&copy; <time dateTime="2026">2026</time> ChatConnect.</p>
-      </footer>
-    </div>
-  );
-}
-
-function AppRouter() {
+export function AppRouter() {
   return (
     <Routes>
-      <Route path="/" element={<BootstrapPlaceholder />} />
-      <Route path="*" element={<RouteFallbackPlaceholder />} />
+      <Route element={<PublicLayout />}>
+        <Route
+          path="/"
+          element={
+            <RouteStagePlaceholder
+              title="ChatConnect Foundation Ready"
+              description="Modular React + Vite frontend architecture, state providers, browser persistence helpers, and route guards initialized."
+              links={[
+                { to: '/login', label: 'Login', primary: true },
+                { to: '/register', label: 'Create Account' },
+                { to: '/dashboard', label: 'Open Workspace' },
+              ]}
+            />
+          }
+        />
+        <Route
+          path="/help"
+          element={
+            <RouteStagePlaceholder
+              title="Help & Support"
+              description="Help center and FAQ module prepared in the router architecture."
+              links={[{ to: '/', label: 'Return Home' }]}
+            />
+          }
+        />
+      </Route>
+
+      <Route element={<AuthLayout />}>
+        <Route
+          path="/login"
+          element={
+            <RouteStagePlaceholder
+              title="Sign In to ChatConnect"
+              description="Authentication views and validation flows ready for Commit 3 implementation."
+              links={[
+                { to: '/register', label: 'Register' },
+                { to: '/forgot-password', label: 'Forgot Password' },
+              ]}
+            />
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <RouteStagePlaceholder
+              title="Create ChatConnect Account"
+              description="Registration view ready for Commit 3 implementation."
+              links={[{ to: '/login', label: 'Back to Login' }]}
+            />
+          }
+        />
+        <Route
+          path="/forgot-password"
+          element={
+            <RouteStagePlaceholder
+              title="Forgot Password"
+              description="Password recovery request screen ready for Commit 3."
+              links={[{ to: '/login', label: 'Back to Login' }]}
+            />
+          }
+        />
+        <Route
+          path="/reset-password"
+          element={
+            <RouteStagePlaceholder
+              title="Reset Password"
+              description="Password reset screen ready for Commit 3."
+              links={[{ to: '/login', label: 'Back to Login' }]}
+            />
+          }
+        />
+        <Route
+          path="/verify-email"
+          element={
+            <RouteStagePlaceholder
+              title="Verify Email"
+              description="Simulated email verification screen ready for Commit 3."
+              links={[{ to: '/login', label: 'Back to Login' }]}
+            />
+          }
+        />
+        <Route
+          path="/logout"
+          element={
+            <RouteStagePlaceholder
+              title="Signed Out"
+              description="Session cleared safely from browser storage."
+              links={[{ to: '/login', label: 'Sign In Again', primary: true }]}
+            />
+          }
+        />
+      </Route>
+
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route
+            path="/dashboard"
+            element={
+              <RouteStagePlaceholder
+                title="Dashboard"
+                description="Workspace metrics and live activity module scheduled for Commit 4."
+                links={[{ to: '/chat', label: 'Open Chat', primary: true }]}
+              />
+            }
+          />
+          <Route
+            path="/contacts"
+            element={
+              <RouteStagePlaceholder
+                title="Contacts"
+                description="Contacts directory module scheduled for Commit 6."
+              />
+            }
+          />
+          <Route
+            path="/groups"
+            element={
+              <RouteStagePlaceholder
+                title="Groups"
+                description="Group management module scheduled for Commit 6."
+              />
+            }
+          />
+          <Route
+            path="/notifications"
+            element={
+              <RouteStagePlaceholder
+                title="Notifications"
+                description="Notification center module scheduled for Commit 7."
+              />
+            }
+          />
+          <Route
+            path="/search"
+            element={
+              <RouteStagePlaceholder
+                title="Global Search"
+                description="Application-wide search module scheduled for Commit 7."
+              />
+            }
+          />
+          <Route
+            path="/archived"
+            element={
+              <RouteStagePlaceholder
+                title="Archived Chats"
+                description="Archived conversations module scheduled for Commit 7."
+              />
+            }
+          />
+          <Route
+            path="/starred"
+            element={
+              <RouteStagePlaceholder
+                title="Starred Messages"
+                description="Starred messages module scheduled for Commit 7."
+              />
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <RouteStagePlaceholder
+                title="User Profile"
+                description="Editable profile module scheduled for Commit 8."
+              />
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <RouteStagePlaceholder
+                title="Settings"
+                description="Preferences and privacy controls scheduled for Commit 8."
+              />
+            }
+          />
+        </Route>
+
+        <Route element={<AppLayout pageClass="page-chat" />}>
+          <Route
+            path="/chat"
+            element={
+              <RouteStagePlaceholder
+                title="Messages"
+                description="Interactive chat workspace scheduled for Commit 5."
+              />
+            }
+          />
+          <Route
+            path="/chat/:conversationId"
+            element={
+              <RouteStagePlaceholder
+                title="Conversation"
+                description="Interactive conversation thread scheduled for Commit 5."
+              />
+            }
+          />
+        </Route>
+
+        <Route element={<AppLayout pageClass="page-group-chat" />}>
+          <Route
+            path="/group-chat"
+            element={<Navigate to="/groups" replace />}
+          />
+          <Route
+            path="/group-chat/:groupId"
+            element={
+              <RouteStagePlaceholder
+                title="Group Chat"
+                description="Group messaging thread scheduled for Commit 6."
+              />
+            }
+          />
+        </Route>
+      </Route>
+
+      <Route
+        path="/403"
+        element={
+          <RouteStagePlaceholder
+            title="403 — Access Denied"
+            description="Permission notice page scheduled for Commit 9."
+            links={[{ to: '/', label: 'Return Home' }]}
+          />
+        }
+      />
+      <Route
+        path="/500"
+        element={
+          <RouteStagePlaceholder
+            title="500 — Interface Error"
+            description="Frontend recovery view scheduled for Commit 9."
+            links={[{ to: '/', label: 'Return Home' }]}
+          />
+        }
+      />
+      <Route
+        path="/offline"
+        element={
+          <RouteStagePlaceholder
+            title="Offline Status"
+            description="Offline UI page scheduled for Commit 9."
+            links={[{ to: '/', label: 'Return Home' }]}
+          />
+        }
+      />
+      <Route
+        path="*"
+        element={
+          <RouteStagePlaceholder
+            title="404 — Page Not Found"
+            description="The requested route does not exist."
+            links={[{ to: '/', label: 'Return Home', primary: true }]}
+          />
+        }
+      />
     </Routes>
   );
 }
