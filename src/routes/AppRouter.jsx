@@ -1,4 +1,5 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { AppLayout } from '../layouts/AppLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { PublicLayout } from '../layouts/PublicLayout';
@@ -16,9 +17,17 @@ import DashboardPage from '../pages/dashboard/DashboardPage';
 import GroupChatPage from '../pages/groups/GroupChatPage';
 import GroupsPage from '../pages/groups/GroupsPage';
 import NotificationsPage from '../pages/notifications/NotificationsPage';
+import ProfilePage from '../pages/profile/ProfilePage';
 import LandingPage from '../pages/public/LandingPage';
 import SearchPage from '../pages/search/SearchPage';
+import SettingsPage from '../pages/settings/SettingsPage';
+import HelpPage from '../pages/support/HelpPage';
 import { ProtectedRoute } from './ProtectedRoute';
+
+function AdaptiveHelpLayout() {
+  const { isAuthenticated } = useAuth();
+  return isAuthenticated ? <AppLayout /> : <PublicLayout />;
+}
 
 function RouteStagePlaceholder({ title, description, links = [] }) {
   return (
@@ -47,16 +56,10 @@ export function AppRouter() {
     <Routes>
       <Route element={<PublicLayout />}>
         <Route path="/" element={<LandingPage />} />
-        <Route
-          path="/help"
-          element={
-            <RouteStagePlaceholder
-              title="Help & Support"
-              description="Help center and FAQ module prepared in the router architecture."
-              links={[{ to: '/', label: 'Return Home' }]}
-            />
-          }
-        />
+      </Route>
+
+      <Route element={<AdaptiveHelpLayout />}>
+        <Route path="/help" element={<HelpPage />} />
       </Route>
 
       <Route element={<AuthLayout />}>
@@ -77,24 +80,8 @@ export function AppRouter() {
           <Route path="/search" element={<SearchPage />} />
           <Route path="/archived" element={<ArchivedChatsPage />} />
           <Route path="/starred" element={<StarredMessagesPage />} />
-          <Route
-            path="/profile"
-            element={
-              <RouteStagePlaceholder
-                title="User Profile"
-                description="Editable profile module scheduled for Commit 8."
-              />
-            }
-          />
-          <Route
-            path="/settings"
-            element={
-              <RouteStagePlaceholder
-                title="Settings"
-                description="Preferences and privacy controls scheduled for Commit 8."
-              />
-            }
-          />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/settings" element={<SettingsPage />} />
         </Route>
 
         <Route element={<AppLayout pageClass="page-chat" />}>
