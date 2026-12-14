@@ -2,6 +2,13 @@ import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppLayout } from '../layouts/AppLayout';
 import { AuthLayout } from '../layouts/AuthLayout';
 import { PublicLayout } from '../layouts/PublicLayout';
+import ForgotPasswordPage from '../pages/auth/ForgotPasswordPage';
+import LoginPage from '../pages/auth/LoginPage';
+import LogoutPage from '../pages/auth/LogoutPage';
+import RegisterPage from '../pages/auth/RegisterPage';
+import ResetPasswordPage from '../pages/auth/ResetPasswordPage';
+import VerifyEmailPage from '../pages/auth/VerifyEmailPage';
+import LandingPage from '../pages/public/LandingPage';
 import { ProtectedRoute } from './ProtectedRoute';
 
 function RouteStagePlaceholder({ title, description, links = [] }) {
@@ -30,20 +37,7 @@ export function AppRouter() {
   return (
     <Routes>
       <Route element={<PublicLayout />}>
-        <Route
-          path="/"
-          element={
-            <RouteStagePlaceholder
-              title="ChatConnect Foundation Ready"
-              description="Modular React + Vite frontend architecture, state providers, browser persistence helpers, and route guards initialized."
-              links={[
-                { to: '/login', label: 'Login', primary: true },
-                { to: '/register', label: 'Create Account' },
-                { to: '/dashboard', label: 'Open Workspace' },
-              ]}
-            />
-          }
-        />
+        <Route path="/" element={<LandingPage />} />
         <Route
           path="/help"
           element={
@@ -57,69 +51,12 @@ export function AppRouter() {
       </Route>
 
       <Route element={<AuthLayout />}>
-        <Route
-          path="/login"
-          element={
-            <RouteStagePlaceholder
-              title="Sign In to ChatConnect"
-              description="Authentication views and validation flows ready for Commit 3 implementation."
-              links={[
-                { to: '/register', label: 'Register' },
-                { to: '/forgot-password', label: 'Forgot Password' },
-              ]}
-            />
-          }
-        />
-        <Route
-          path="/register"
-          element={
-            <RouteStagePlaceholder
-              title="Create ChatConnect Account"
-              description="Registration view ready for Commit 3 implementation."
-              links={[{ to: '/login', label: 'Back to Login' }]}
-            />
-          }
-        />
-        <Route
-          path="/forgot-password"
-          element={
-            <RouteStagePlaceholder
-              title="Forgot Password"
-              description="Password recovery request screen ready for Commit 3."
-              links={[{ to: '/login', label: 'Back to Login' }]}
-            />
-          }
-        />
-        <Route
-          path="/reset-password"
-          element={
-            <RouteStagePlaceholder
-              title="Reset Password"
-              description="Password reset screen ready for Commit 3."
-              links={[{ to: '/login', label: 'Back to Login' }]}
-            />
-          }
-        />
-        <Route
-          path="/verify-email"
-          element={
-            <RouteStagePlaceholder
-              title="Verify Email"
-              description="Simulated email verification screen ready for Commit 3."
-              links={[{ to: '/login', label: 'Back to Login' }]}
-            />
-          }
-        />
-        <Route
-          path="/logout"
-          element={
-            <RouteStagePlaceholder
-              title="Signed Out"
-              description="Session cleared safely from browser storage."
-              links={[{ to: '/login', label: 'Sign In Again', primary: true }]}
-            />
-          }
-        />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
+        <Route path="/logout" element={<LogoutPage />} />
       </Route>
 
       <Route element={<ProtectedRoute />}>

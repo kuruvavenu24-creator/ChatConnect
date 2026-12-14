@@ -1,10 +1,13 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import logoSvg from '../assets/logo.svg';
 import { Footer } from '../components/layout/Footer';
 
 export function AuthLayout({ pageClass = '' }) {
+  const location = useLocation();
+  const routeClass = location.pathname === '/register' ? 'page-register' : '';
+
   return (
-    <div className={`page-auth ${pageClass}`.trim()}>
+    <div className={`page-auth ${routeClass} ${pageClass}`.trim()}>
       <header className="auth-header">
         <p className="brand-identity">
           <Link to="/" className="brand-link">
