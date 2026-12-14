@@ -9,7 +9,10 @@ import RegisterPage from '../pages/auth/RegisterPage';
 import ResetPasswordPage from '../pages/auth/ResetPasswordPage';
 import VerifyEmailPage from '../pages/auth/VerifyEmailPage';
 import ChatPage from '../pages/chat/ChatPage';
+import ContactsPage from '../pages/contacts/ContactsPage';
 import DashboardPage from '../pages/dashboard/DashboardPage';
+import GroupChatPage from '../pages/groups/GroupChatPage';
+import GroupsPage from '../pages/groups/GroupsPage';
 import LandingPage from '../pages/public/LandingPage';
 import { ProtectedRoute } from './ProtectedRoute';
 
@@ -64,24 +67,8 @@ export function AppRouter() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route
-            path="/contacts"
-            element={
-              <RouteStagePlaceholder
-                title="Contacts"
-                description="Contacts directory module scheduled for Commit 6."
-              />
-            }
-          />
-          <Route
-            path="/groups"
-            element={
-              <RouteStagePlaceholder
-                title="Groups"
-                description="Group management module scheduled for Commit 6."
-              />
-            }
-          />
+          <Route path="/contacts" element={<ContactsPage />} />
+          <Route path="/groups" element={<GroupsPage />} />
           <Route
             path="/notifications"
             element={
@@ -144,19 +131,8 @@ export function AppRouter() {
         </Route>
 
         <Route element={<AppLayout pageClass="page-group-chat" />}>
-          <Route
-            path="/group-chat"
-            element={<Navigate to="/groups" replace />}
-          />
-          <Route
-            path="/group-chat/:groupId"
-            element={
-              <RouteStagePlaceholder
-                title="Group Chat"
-                description="Group messaging thread scheduled for Commit 6."
-              />
-            }
-          />
+          <Route path="/group-chat" element={<Navigate to="/groups" replace />} />
+          <Route path="/group-chat/:groupId" element={<GroupChatPage />} />
         </Route>
       </Route>
 

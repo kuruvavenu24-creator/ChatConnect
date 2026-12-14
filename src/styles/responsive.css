@@ -104,22 +104,20 @@
     height: calc(100vh - var(--header-h));
   }
 
-  .page-group-chat > main {
+  .page-app.page-group-chat > main {
+    grid-template-columns: 1fr;
     height: auto;
+    min-height: 0;
     overflow: visible;
   }
 
-  .page-app.page-group-chat main > .message-history {
+  .group-thread-shell > .message-history {
     max-height: 60vh;
+    min-height: 280px;
   }
 
   .group-info-panel {
-    position: static;
     height: auto;
-    margin: 0 clamp(1rem, 3vw, 2.25rem) var(--s5);
-    border-width: 1px;
-    border-radius: var(--r-lg);
-    background: var(--glass);
   }
 
   .landing-main {

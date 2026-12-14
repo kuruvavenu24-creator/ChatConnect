@@ -688,24 +688,27 @@
 }
 
 /* Group Chat Page */
-.page-app.page-group-chat {
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) 300px;
-  grid-template-areas:
-    "hd hd hd"
-    "sb mn in"
-    "ft ft ft";
-}
-
-.page-group-chat > main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s3);
+.page-app.page-group-chat > main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: var(--s4);
+  align-content: stretch;
+  align-items: stretch;
   height: calc(100vh - var(--header-h));
+  min-height: 560px;
   overflow: hidden;
   padding: var(--s4);
 }
 
-.page-group-chat > main > header {
+.group-thread-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.group-thread-shell > header {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
@@ -714,37 +717,62 @@
     "av st"
     "av nv";
   align-items: center;
-  gap: 0 var(--s4);
+  gap: 0.1rem var(--s4);
   padding: var(--s3) var(--s5);
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  background: rgba(15, 23, 42, 0.45);
+  border-bottom: 1px solid var(--line);
 }
 
-.page-app.page-group-chat main > .message-history {
+.group-thread-shell > header > * {
+  margin: 0;
+}
+
+.group-thread-shell > header > p:first-child {
+  grid-area: av;
+}
+
+.group-thread-shell > header h1 {
+  grid-area: ti;
+  font-size: 1.25rem;
+}
+
+.group-thread-shell > header .group-description {
+  grid-area: ds;
+  font-size: 0.88rem;
+  color: var(--grey-hi);
+}
+
+.group-thread-shell > header .group-stats {
+  grid-area: st;
+  font-size: 0.82rem;
+  color: var(--grey);
+}
+
+.group-thread-shell > header > nav {
+  grid-area: nv;
+  margin-top: var(--s2);
+}
+
+.group-thread-shell > .message-history {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   padding: var(--s5);
 }
 
-.page-app.page-group-chat main > .message-composer {
+.group-thread-shell > .message-composer {
   flex: none;
-  border-radius: var(--r-lg);
-  border: 1px solid var(--line);
 }
 
 .group-info-panel {
-  grid-area: in;
-  position: sticky;
-  top: var(--header-h);
-  align-self: start;
-  height: calc(100vh - var(--header-h));
+  min-height: 0;
   overflow-y: auto;
-  border-width: 0 0 0 1px;
-  border-radius: 0;
-  background: rgba(15, 23, 42, 0.55);
-  box-shadow: none;
+  display: grid;
+  align-content: start;
+  gap: var(--s4);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
 }
 
 .group-members-list li {
